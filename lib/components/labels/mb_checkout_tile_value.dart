@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:my_boxy_ds/ui/design_tokens/design_tokens.dart';
+import 'package:my_boxy_ds/ui/formatters/mb_brazilian_currency_formatter.dart';
 
 class MBCheckoutTileValue extends StatelessWidget {
 
@@ -61,7 +62,9 @@ class MBCheckoutTileValue extends StatelessWidget {
             ),
           ),
           Text(
-              value.toStringAsFixed(2),
+              MBBrazilianCurrencyFormatter.formatCents(
+                BigInt.from((value * 100).round()),
+              ),
               style: TextStyle(
                   fontFamily: 'SFMono',
                   fontWeight: FontWeight.w600,
