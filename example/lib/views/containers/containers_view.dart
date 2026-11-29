@@ -57,8 +57,18 @@ class _CheckoutTileContainerViewState extends State<CheckoutTileContainerView> {
                   iconAction: LucideIcons.square_pen,
                   onTapAction: () {},
                   children: [
-                    MBCheckoutProductTile(),
-                    MBCheckoutProductTile()
+                    MBCheckoutProductTile(
+                      title: 'Vela Aromática Decorativa 200g',
+                      subtitle: 'Lavanda - 200g - Decoração',
+                      price: 72.28,
+                      originalPrice: 239.90,
+                    ),
+                    MBCheckoutProductTile(
+                      title: 'Caneca de Cerâmica',
+                      subtitle: 'Ateliê MyBoxy',
+                      price: 89.80,
+                      quantity: 2,
+                    )
                   ],
                 ),
                 MBCheckoutTileContainer(
