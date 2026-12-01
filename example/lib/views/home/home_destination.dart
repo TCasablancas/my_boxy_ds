@@ -1,4 +1,5 @@
 enum HomeDestination {
+  containers('/containers'),
   addressButtons('/buttons/address'),
   squareButtons('/buttons/square'),
   cameraTest('/buttons/camera-test'),
@@ -13,6 +14,7 @@ enum HomeDestination {
 
   static HomeDestination fromPath(String path) {
     return switch (path) {
+      '/containers' => containers,
       '/buttons/square' => squareButtons,
       '/buttons/address' => addressButtons,
       '/buttons/camera-test' => cameraTest,

@@ -2,53 +2,111 @@ import 'package:flutter/material.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 
 import '../../ui/design_tokens/design_tokens.dart';
-import '../buttons/mb_square_icon_btn.dart';
+import '../buttons/mb_icon_btn.dart';
 
-class MBMainCounter extends StatelessWidget {
+class MBMainCounter extends StatefulWidget {
   final int count;
   final MainAxisAlignment? alignment;
   final double? counterSize;
   final ValueChanged<int> onChanged;
+  final VoidCallback? onRemove;
 
   const MBMainCounter({
     super.key,
     required this.count,
     this.alignment,
     this.counterSize,
-    required this.onChanged
+    required this.onChanged,
+    this.onRemove,
   }) : assert(count >= 0);
 
   @override
+  State<MBMainCounter> createState() => _MBMainCounterState();
+}
+
+class _MBMainCounterState extends State<MBMainCounter> {
+  var _travelDirection = 1.0;
+
+  @override
+  void didUpdateWidget(MBMainCounter oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.count != oldWidget.count) {
+      _travelDirection = widget.count > oldWidget.count ? 1.0 : -1.0;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Row(
-      spacing: AppSizes.small,
-      mainAxisAlignment: alignment ?? MainAxisAlignment.center,
-      children: [
-        MBSquareIconBtn(
-          icon: LucideIcons.minus,
-          padding: 10.0,
-          iconSize: 10.0,
-          radius: AppRadius.allLarge,
-          backgroundColor: count <= 0 ? AppColors.grey200 : AppColors.primaryLight,
-          onTap: count > 0 ? () => onChanged(count - 1) : null,
-        ),
-        Text(
-          count.toString(),
-          style: AppTextStyles.priceInstallment.copyWith(
-            color: count > 0 ? AppColors.focus : AppColors.grey500,
-            letterSpacing: -0.5,
-            fontWeight: FontWeight.bold,
-            fontSize: counterSize ?? AppTextStyles.priceInstallment.fontSize,
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSizes.md,
+        vertical: AppSizes.small,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(AppSizes.small),
+      ),
+      child: Row(
+        spacing: AppSizes.medium,
+        mainAxisAlignment: widget.alignment ?? MainAxisAlignment.center,
+        children: [
+          (widget.count == 1)
+            ? MBIconBtn(
+              icon: LucideIcons.trash,
+              size: AppSizes.lg,
+              color: AppColors.error,
+              onTap: widget.onRemove,
+            )
+            : MBIconBtn(
+              icon: LucideIcons.minus,
+              size: AppSizes.lg,
+              color: AppColors.primary,
+              onTap: widget.count > 0 ? () => widget.onChanged(widget.count - 1) : null,
+            ),
+          ClipRect(
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 280),
+              switchInCurve: Curves.easeOutCubic,
+              switchOutCurve: Curves.easeInCubic,
+              transitionBuilder: (child, animation) {
+                final isIncoming = child.key == ValueKey<int>(widget.count);
+                final beginOffset = isIncoming
+                    ? Offset(0, _travelDirection)
+                    : Offset(0, -_travelDirection);
+
+                return FadeTransition(
+                  opacity: animation,
+                  child: SlideTransition(
+                    position: Tween<Offset>(
+                      begin: beginOffset,
+                      end: Offset.zero,
+                    ).animate(animation),
+                    child: child,
+                  ),
+                );
+              },
+              child: Text(
+                widget.count.toString(),
+                key: ValueKey<int>(widget.count),
+                style: AppTextStyles.priceInstallment.copyWith(
+                  color: widget.count > 0 ? AppColors.focus : AppColors.grey500,
+                  letterSpacing: -0.5,
+                  fontWeight: FontWeight.bold,
+                  fontSize:
+                      widget.counterSize ??
+                      AppTextStyles.priceInstallment.fontSize,
+                ),
+              ),
+            ),
           ),
-        ),
-        MBSquareIconBtn(
-          icon: LucideIcons.plus,
-          padding: 10.0,
-          iconSize: 10.0,
-          radius: AppRadius.allLarge,
-          onTap: () => onChanged(count + 1),
-        ),
-      ],
+          MBIconBtn(
+            icon: LucideIcons.plus,
+            size: AppSizes.lg,
+            color: AppColors.primary,
+            onTap: () => widget.onChanged(widget.count + 1),
+          ),
+        ],
+      ),
     );
   }
 }

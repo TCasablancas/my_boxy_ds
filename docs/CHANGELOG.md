@@ -23,6 +23,8 @@ Modelo:
 - `MBTextInput` (`input/mb_text_input.dart`): campo de texto de uma linha, com altura fixa e suporte a rodapé.
 
 ### Alterado
+- `MBCartItemTile`: remoção via `LucideIcons.trash` agora anima deslocamento para a direita com `fade-out` antes de chamar `onRemove`.
+- `MBMainCounter`: alteração de quantidade agora usa transição suave de roleta, com deslocamento vertical e fade conforme direção.
 - `MBMessageTextInputContainer`: usa `MBTextInput` e `MBIconBtn` no envio de mensagens.
 
 ### Adicionado

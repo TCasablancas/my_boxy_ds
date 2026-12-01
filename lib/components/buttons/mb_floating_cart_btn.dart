@@ -16,37 +16,35 @@ class MBFloatingCartButton extends StatelessWidget {
         onTap: onPressed,
         borderRadius: BorderRadius.circular(100),
         child: Container(
-          height: 50,
-          padding: const EdgeInsets.only(right: 12, left: 20),
+          height: 46,
+          // width: items != null && items! > 0 ? 120 : 46,
+          padding: EdgeInsets.symmetric(
+            horizontal: items != null && items! > 0 ? 12 : 14,
+          ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(100),
-            // boxShadow: const [
-            //   BoxShadow(
-            //     color: Color.fromRGBO(23, 149, 19, .3),
-            //     offset: Offset(0, 4),
-            //     blurRadius: 12,
-            //   ),
-            // ],
+            color: MBButtonColors.primaryLight
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
+            spacing: 12,
             children: [
               const Icon(
                 Icons.shopping_cart_outlined,
                 size: 16,
-                color: MBButtonColors.primary,
+                color: MBButtonColors.primaryDark,
               ),
-              const SizedBox(width: 12),
-              Text(
-                'Carrinho',
-                style: mbButtonTextStyle(
-                  fontSize: 18,
-                  color: MBButtonColors.primaryDark,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
+              // const SizedBox(width: 12),
+              // Text(
+              //   'Carrinho',
+              //   style: mbButtonTextStyle(
+              //     fontSize: 14,
+              //     color: MBButtonColors.primaryDark,
+              //     fontWeight: FontWeight.bold,
+              //   ),
+              // ),
               if (items != null && items! > 0) ...[
-                const SizedBox(width: 12),
+                // const SizedBox(width: 12),
                 Container(
                   width: 24, height: 24,
                   alignment: Alignment.center,
@@ -56,7 +54,11 @@ class MBFloatingCartButton extends StatelessWidget {
                   ),
                   child: Text(
                     '$items',
-                    style: mbButtonTextStyle(fontSize: 14, color: Colors.white),
+                    style: mbButtonTextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white
+                    ),
                   ),
                 ),
               ],

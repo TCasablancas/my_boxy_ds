@@ -21,6 +21,7 @@ class HomeCoordinator {
     final destination = HomeDestination.fromPath(path);
     return _navigationService.push<void>(
       switch (destination) {
+        HomeDestination.containers => const CheckoutTileContainerView(),
         HomeDestination.squareButtons => const SquareButtons(),
         HomeDestination.addressButtons => const AddressButtonView(),
         HomeDestination.cameraTest => const CameraTestView(),

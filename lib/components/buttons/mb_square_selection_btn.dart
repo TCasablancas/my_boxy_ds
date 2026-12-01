@@ -6,6 +6,7 @@ class MBSquareSelectionBtn extends StatefulWidget {
     super.key,
     required this.label,
     required this.name,
+    this.information,
     required this.description,
     this.icon,
     this.descriptionIcon,
@@ -16,6 +17,7 @@ class MBSquareSelectionBtn extends StatefulWidget {
 
   final String label;
   final String name;
+  final String? information;
   final String description;
   final IconData? icon;
   final Widget? descriptionIcon;
@@ -63,10 +65,19 @@ class _MBSquareSelectionBtnState extends State<MBSquareSelectionBtn> {
             const SizedBox(height: AppSizes.medium),
             Text(
               widget.name,
-              style: AppTextStyles.button.copyWith(
-                fontWeight: FontWeight.w600,
-                letterSpacing: -0.2,
+              style: AppTextStyles.appBarTitle.copyWith(
+                // fontWeight: FontWeight.w600,
+                letterSpacing: -0.5,
                 color: AppColors.primary,
+                height: 1,
+              ),
+            ),
+            Text(
+              widget.information ?? '',
+              style: AppTextStyles.labelSmall.copyWith(
+                // fontWeight: FontWeight.w600,
+                letterSpacing: -0.5,
+                color: AppColors.grey500,
                 height: 1,
               ),
             ),

@@ -138,7 +138,7 @@ Não há token dedicado de espaçamento: hoje `AppSizes` cumpre esse papel.
 
 | Arquivo | Classes públicas | No barrel | Teste |
 |---|---|---|---|
-| `counter/mb_main_counter.dart` | MBMainCounter | - | - |
+| `counter/mb_main_counter.dart` | MBMainCounter | - | sim |
 
 ### headers
 
@@ -217,7 +217,7 @@ Não há token dedicado de espaçamento: hoje `AppSizes` cumpre esse papel.
 
 | Arquivo | Classes públicas | No barrel | Teste |
 |---|---|---|---|
-| `tiles/mb_cart_item_tile.dart` | MBCartItemTile | - | - |
+| `tiles/mb_cart_item_tile.dart` | MBCartItemTile | - | sim |
 | `tiles/mb_checkout_item_tile.dart` | MBCheckoutItemTile | - | - |
 | `tiles/mb_checkout_product_tile.dart` | MBCheckoutProductTile | - | - |
 | `tiles/mb_item_variation_tile.dart` | MBItemVariationTile | - | - |

@@ -2,8 +2,6 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:my_boxy_ds/my_boxy_ds.dart';
-// import 'package:my_boxy_ds/ui/mb_design_tokens.dart';
-// import 'package:gradient_blur/gradient_blur.dart';
 
 class MBBottomFixedMenu extends StatelessWidget {
   final IconData? extraActionIcon;
@@ -35,20 +33,22 @@ class MBBottomFixedMenu extends StatelessWidget {
           width: 240.0,
           height: 80,
           padding: const EdgeInsets.only(bottom: 16.0),
-          // decoration: BoxDecoration(
-          //   color: AppColors.surface,
-          //   borderRadius: BorderRadius.circular(8),
-          // ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             spacing: AppSizes.small,
             children: [
               MBRoundedIconButton(
                 icon: extraActionIcon ?? LucideIcons.circle_off,
+                iconColor: AppColors.primary,
+                backgroundColor: AppColors.primaryLight,
+                width: 44, height: 44,
+                onPressed: () => onExtraActionTap?.call(),
+              ),
+              MBRoundedIconButton(
+                icon: LucideIcons.package_check,
+                iconColor: AppColors.primary,
                 backgroundColor: Colors.white,
-                width: 50, height: 50,
-                // shadow: false,
-                // quantity: 12,
+                width: 44, height: 44,
                 onPressed: () => onExtraActionTap?.call(),
               ),
               MBFloatingCartButton(
@@ -56,14 +56,17 @@ class MBBottomFixedMenu extends StatelessWidget {
                 onPressed: () => onCartTap?.call(),
               ),
               MBRoundedIconButton(
-                // icon: MBIconsActions.squareFour(
-                //   strokeColor: AppColors.primary,
-                //   size: 20,
-                // ),
-                icon: LucideIcons.text_align_justify,
-                width: 50, height: 50,
+                icon: LucideIcons.message_square_dot,
+                iconColor: AppColors.primary,
                 backgroundColor: Colors.white,
-                // shadow: false,
+                width: 44, height: 44,
+                onPressed: () => onExtraActionTap?.call(),
+              ),
+              MBRoundedIconButton(
+                icon: LucideIcons.text_align_justify,
+                iconColor: AppColors.primary,
+                width: 44, height: 44,
+                backgroundColor: Colors.white,
                 onPressed: () => onMenuTap?.call(),
               ),
             ],

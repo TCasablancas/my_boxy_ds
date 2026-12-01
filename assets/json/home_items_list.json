@@ -45,6 +45,12 @@
     "items": [
       {
         "icon": "person",
+        "label": "Containers",
+        "actionIcon": "chevron_right",
+        "path": "/containers"
+      },
+      {
+        "icon": "person",
         "label": "Botões Quadrados",
         "actionIcon": "chevron_right",
         "path": "/buttons/square"

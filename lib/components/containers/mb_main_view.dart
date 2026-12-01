@@ -31,6 +31,7 @@ class MBMainView extends StatefulWidget {
   final List<Widget>? footerActions;
   final EdgeInsets? footerPadding;
   final VoidCallback? onBackTap;
+  final bool? hasFooterShadow;
   final Color? footerContainerShadow;
 
   const MBMainView({
@@ -57,6 +58,7 @@ class MBMainView extends StatefulWidget {
     this.footerActions,
     this.footerPadding,
     this.onBackTap,
+    this.hasFooterShadow,
     this.footerContainerShadow,
   });
 
@@ -224,6 +226,7 @@ class _MBMainViewState extends State<MBMainView> {
             offset: const Offset(0, -2), // changes position of shadow
           ),
         ],
+        border: null
       ),
     );
   }
