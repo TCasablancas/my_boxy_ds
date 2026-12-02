@@ -49,6 +49,7 @@ abstract final class AppTextStyles {
     fontWeight: FontWeight.w600,
     color: AppColors.textSecondary,
     height: 1.3,
+    letterSpacing: -0.5
   );
 
   static const description = TextStyle(
