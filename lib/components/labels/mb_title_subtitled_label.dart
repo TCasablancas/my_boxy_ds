@@ -53,6 +53,8 @@ class MBTitleSubtitled extends StatelessWidget {
               child: Text(
                 title,
                 textAlign: textAlign,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize: _titleStyle.fontSize,
                   fontFamily: _titleStyle.fontFamily,

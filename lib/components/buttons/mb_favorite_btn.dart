@@ -20,8 +20,8 @@ class MBFavoriteButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 30,
-      height: 30,
+      width: 36,
+      height: 36,
       decoration: BoxDecoration(
         color: background ? MBButtonColors.backgroundAlt : Colors.transparent,
         borderRadius: AppRadius.allFull,

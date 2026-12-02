@@ -17,7 +17,7 @@ void main() {
     final changes = <bool>[];
     await tester.pumpWidget(_app(MBSimplePillTag(title: 'Cerâmica', onSelectedChanged: changes.add)));
 
-    expect(_background(tester, 'Cerâmica'), AppColors.white);
+    expect(_background(tester, 'Cerâmica'), Colors.transparent);
 
     await tester.tap(find.text('Cerâmica'));
     await tester.pumpAndSettle();
@@ -25,7 +25,7 @@ void main() {
 
     await tester.tap(find.text('Cerâmica'));
     await tester.pumpAndSettle();
-    expect(_background(tester, 'Cerâmica'), AppColors.white);
+    expect(_background(tester, 'Cerâmica'), Colors.transparent);
     expect(changes, [true, false]);
   });
 
@@ -41,7 +41,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(_background(tester, 'A'), AppColors.primaryLight);
-    expect(_background(tester, 'B'), AppColors.white);
+    expect(_background(tester, 'B'), Colors.transparent);
     expect(_background(tester, 'C'), AppColors.primaryLight);
   });
 
@@ -57,6 +57,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(requested, isTrue);
-    expect(_background(tester, 'A'), AppColors.white);
+    expect(_background(tester, 'A'), Colors.transparent);
   });
 }

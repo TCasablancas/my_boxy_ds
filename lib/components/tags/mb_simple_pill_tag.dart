@@ -1,15 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:my_boxy_ds/ui/design_tokens/design_tokens.dart';
 
-/// Pill de texto selecionável (ex.: filtro de categoria).
-///
-/// O toque alterna a seleção e anima fundo e texto. Vários pills podem estar
-/// selecionados ao mesmo tempo: cada um guarda o próprio estado.
-///
-/// - Sem [isSelected]: o pill controla a seleção sozinho, começando em
-///   [initiallySelected]. Use uma `Key` estável em listas que recarregam.
-/// - Com [isSelected]: quem usa manda no estado (controlado) e atualiza
-///   pelo [onSelectedChanged].
 class MBSimplePillTag extends StatefulWidget {
   const MBSimplePillTag({
     super.key,
@@ -21,17 +12,9 @@ class MBSimplePillTag extends StatefulWidget {
   });
 
   final String title;
-
-  /// Chamado a cada toque, depois de alternar a seleção.
   final VoidCallback? onTap;
-
-  /// Seleção controlada por fora. Nulo: o pill controla sozinho.
   final bool? isSelected;
-
-  /// Estado inicial quando o pill controla a seleção sozinho.
   final bool initiallySelected;
-
-  /// Novo valor da seleção após o toque.
   final ValueChanged<bool>? onSelectedChanged;
 
   static const _duration = Duration(milliseconds: 220);
@@ -55,7 +38,7 @@ class _MBSimplePillTagState extends State<MBSimplePillTag> {
   @override
   Widget build(BuildContext context) {
     final selected = _isSelected;
-    final shape = BorderRadius.circular(AppSizes.large);
+    final shape = BorderRadius.circular(AppSizes.medium);
 
     return Semantics(
       button: true,
@@ -64,7 +47,7 @@ class _MBSimplePillTagState extends State<MBSimplePillTag> {
         duration: MBSimplePillTag._duration,
         curve: Curves.easeOut,
         decoration: BoxDecoration(
-          color: selected ? AppColors.primaryLight : AppColors.white,
+          color: selected ? AppColors.primaryLight : Colors.transparent,
           borderRadius: shape,
         ),
         child: Material(
@@ -80,12 +63,10 @@ class _MBSimplePillTagState extends State<MBSimplePillTag> {
                 duration: MBSimplePillTag._duration,
                 curve: Curves.easeOut,
                 style: AppTextStyles.productSubtitle.copyWith(
-                  color: selected ? AppColors.primary : AppColors.grey600,
-                  height: 1.5,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.5,
-                  fontFamily: AppFonts.third
+                  color: selected ? AppColors.primaryDark : AppColors.grey600,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w300,
+                  letterSpacing: -0.3,
                 ),
                 child: Text(widget.title),
               ),
