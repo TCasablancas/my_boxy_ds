@@ -6,6 +6,7 @@ import '../buttons/square_buttons.dart';
 import '../buttons/camera_test_view.dart';
 import '../containers/containers_view.dart';
 import '../tiles/cart_item_tile_view.dart';
+import '../cards/cart_card_view.dart';
 import 'home_destination.dart';
 import '../buttons/address_button_view.dart';
 import '../carousels/onboarding_type_carousel_view.dart';
@@ -27,6 +28,7 @@ class HomeCoordinator {
         HomeDestination.cameraTest => const CameraTestView(),
         HomeDestination.checkoutTileContainer => const CheckoutTileContainerView(),
         HomeDestination.cartItemTile => const CartItemTileView(),
+        HomeDestination.cartCard => const CartCardView(),
         HomeDestination.onboardingCaroulsel => const OnboardingTypeCarouselView(),
         HomeDestination.allTags => const AllTagsView(),
       },

@@ -43,7 +43,7 @@ class _MBMainCounterState extends State<MBMainCounter> {
         vertical: AppSizes.small,
       ),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.grey100,
         borderRadius: BorderRadius.circular(AppSizes.small),
       ),
       child: Row(
@@ -60,7 +60,7 @@ class _MBMainCounterState extends State<MBMainCounter> {
             : MBIconBtn(
               icon: LucideIcons.minus,
               size: AppSizes.lg,
-              color: AppColors.primary,
+              color: AppColors.grey500,
               onTap: widget.count > 0 ? () => widget.onChanged(widget.count - 1) : null,
             ),
           ClipRect(
@@ -102,7 +102,7 @@ class _MBMainCounterState extends State<MBMainCounter> {
           MBIconBtn(
             icon: LucideIcons.plus,
             size: AppSizes.lg,
-            color: AppColors.primary,
+            color: AppColors.grey500,
             onTap: () => widget.onChanged(widget.count + 1),
           ),
         ],
