@@ -9,7 +9,6 @@ class MBBoxRoundedContainer extends StatelessWidget {
   final Color? background;
   final Border? border;
   final BorderRadius? borderRadius;
-  /// Sombra de card (`AppShadows.card`). Desligada por padrão para não mudar os usos atuais.
   final bool hasShadow;
 
   const MBBoxRoundedContainer({

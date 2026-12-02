@@ -28,15 +28,14 @@ class MBHomeProductCard extends StatelessWidget {
       child: MBBoxRoundedContainer(
         hasShadow: true,
         padding: EdgeInsets.zero,
-        // O recorte fica dentro do container para não cortar a sombra
         child: ClipRRect(
           borderRadius: BorderRadius.circular(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSizes.medium, vertical: AppSizes.small,
+                padding: const EdgeInsets.fromLTRB(
+                  AppSizes.md, AppSizes.small, AppSizes.md, AppSizes.sm,
                 ),
                 child: MBTitleSubtitled(
                   title: product.title,
@@ -62,7 +61,7 @@ class MBHomeProductCard extends StatelessWidget {
     return SizedBox(
       height: _imageHeight,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(12),
         child: Stack(
           fit: StackFit.expand,
           children: [
@@ -74,11 +73,20 @@ class MBHomeProductCard extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [AppColors.transparent, AppColors.transparent, AppColors.black],
-                  stops: [0, 0.55, 0.85],
+                  stops: [0, 0.45, 0.85],
                 ).createShader(rect),
                 child: ImageFiltered(
-                  imageFilter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
-                  child: MBProductCardImageContainer(url: product.imageUrl),
+                  imageFilter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+                  child: ShaderMask(
+                    blendMode: BlendMode.colorBurn,
+                    shaderCallback: (rect) => const LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [AppColors.transparent, AppColors.transparent, AppColors.grey900],
+                      stops: [0, 0.55, 0.95],
+                    ).createShader(rect),
+                    child: MBProductCardImageContainer(url: product.imageUrl),
+                  )
                 ),
               ),
             ),
@@ -101,7 +109,7 @@ class MBHomeProductCard extends StatelessWidget {
               ),
             ),
             Positioned(
-              left: AppSizes.small, bottom: AppSizes.small, right: 56,
+              left: AppSizes.small, bottom: AppSizes.small, right: 0,
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,

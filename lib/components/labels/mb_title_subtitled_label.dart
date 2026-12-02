@@ -56,7 +56,7 @@ class MBTitleSubtitled extends StatelessWidget {
                 style: TextStyle(
                   fontSize: _titleStyle.fontSize,
                   fontFamily: _titleStyle.fontFamily,
-                  fontWeight: FontWeight.w500,
+                  fontWeight: FontWeight.w400,
                   letterSpacing: -0.5,
                   color: color,
                   height: 1.2

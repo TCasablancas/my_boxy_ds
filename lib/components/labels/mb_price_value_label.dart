@@ -61,7 +61,7 @@ class MBPriceValueLabel extends StatelessWidget {
           child: Text(
             'R\$',
             style: AppTextStyles.price.copyWith(
-              fontSize: currencySize(size),
+              fontSize: currencySize(size) ?? 12,
               fontWeight: FontWeight.w400,
               letterSpacing: -0.5,
               color: color?.withAlpha(180) ?? AppColors.focus.withAlpha(180),

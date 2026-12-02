@@ -14,12 +14,7 @@ class MBProductCardImageContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      // borderRadius: BorderRadius.only(
-      //   topLeft: Radius.circular(8),
-      //   topRight: Radius.circular(8),
-      // ),
       borderRadius: BorderRadius.circular(12),
-      // Decodifica a foto no tamanho do card, não no tamanho original.
       child: LayoutBuilder(
         builder: (context, constraints) {
           final dpr = MediaQuery.devicePixelRatioOf(context);
