@@ -18,7 +18,7 @@ class MBProductCardImageContainer extends StatelessWidget {
       //   topLeft: Radius.circular(8),
       //   topRight: Radius.circular(8),
       // ),
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(12),
       // Decodifica a foto no tamanho do card, não no tamanho original.
       child: LayoutBuilder(
         builder: (context, constraints) {

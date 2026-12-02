@@ -9,6 +9,7 @@ class MBBoxRoundedContainer extends StatelessWidget {
   final Color? background;
   final Border? border;
   final BorderRadius? borderRadius;
+  final bool? hasShadow;
 
   const MBBoxRoundedContainer({
     super.key,
@@ -18,6 +19,7 @@ class MBBoxRoundedContainer extends StatelessWidget {
     this.background,
     this.border,
     this.borderRadius,
+    this.hasShadow,
   });
 
   @override
@@ -30,7 +32,15 @@ class MBBoxRoundedContainer extends StatelessWidget {
       decoration: BoxDecoration(
         color: background ?? AppColors.white,
         borderRadius: borderRadius ?? BorderRadius.circular(16),
-        border: border
+        border: border,
+        boxShadow: [
+          if (hasShadow ?? true)
+            BoxShadow(
+              color: AppColors.grey200.withOpacity(0.5),
+              blurRadius: 4,
+              offset: Offset(0, 2)
+            )
+        ]
       ),
       child: child
     );  

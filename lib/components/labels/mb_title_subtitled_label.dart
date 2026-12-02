@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:my_boxy_ds/my_boxy_ds.dart';
 import 'package:my_boxy_ds/ui/mb_typography.dart';
 
 enum MBTitleSubtitledLabelType { defaultType, small, big, header }
@@ -55,9 +56,10 @@ class MBTitleSubtitled extends StatelessWidget {
                 style: TextStyle(
                   fontSize: _titleStyle.fontSize,
                   fontFamily: _titleStyle.fontFamily,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w500,
                   letterSpacing: -0.5,
                   color: color,
+                  height: 1.2
                 )
               )
             ),
@@ -67,13 +69,17 @@ class MBTitleSubtitled extends StatelessWidget {
               child: Text(
                 description,
                 textAlign: textAlign,
-                style: TextStyle(
-                  fontSize: _descriptionStyle.fontSize,
-                  fontFamily: _descriptionStyle.fontFamily,
-                  fontWeight: _descriptionStyle.fontWeight,
-                  letterSpacing: -0.2,
-                  color: Colors.grey[500],
-                ),
+                style: AppTextStyles.labelSmall.copyWith(
+                  letterSpacing: -0.5,
+                  color: AppColors.grey500
+                )
+                // TextStyle(
+                //   fontSize: _descriptionStyle.fontSize,
+                //   fontFamily: _descriptionStyle.fontFamily,
+                //   fontWeight: _descriptionStyle.fontWeight,
+                //   letterSpacing: -0.5,
+                //   color: Colors.grey[500],
+                // ),
               )
             )
         ]
