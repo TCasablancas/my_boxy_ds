@@ -34,7 +34,7 @@ class _MBSquareSelectionBtnState extends State<MBSquareSelectionBtn> {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        widget.onPressed;
+        widget.onPressed?.call();
         _buildBottomSheet(context);
       },
       child: Container(
@@ -50,21 +50,27 @@ class _MBSquareSelectionBtnState extends State<MBSquareSelectionBtn> {
           children: [
             Row(
               children: [
-                Text(
-                  widget.label,
-                  style: AppTextStyles.description.copyWith(
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.grey500,
-                    letterSpacing: -0.2,
+                Expanded(
+                  child: Text(
+                    widget.label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.description.copyWith(
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.grey500,
+                      letterSpacing: -0.2,
+                    ),
                   ),
                 ),
-                Spacer(),
+                const SizedBox(width: AppSizes.xs),
                 Icon(widget.icon, size: AppSizes.medium, color: AppColors.grey500),
               ],
             ),
             const SizedBox(height: AppSizes.medium),
             Text(
               widget.name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: AppTextStyles.appBarTitle.copyWith(
                 // fontWeight: FontWeight.w600,
                 letterSpacing: -0.5,
@@ -74,6 +80,8 @@ class _MBSquareSelectionBtnState extends State<MBSquareSelectionBtn> {
             ),
             Text(
               widget.information ?? '',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: AppTextStyles.labelSmall.copyWith(
                 // fontWeight: FontWeight.w600,
                 letterSpacing: -0.5,
@@ -85,10 +93,14 @@ class _MBSquareSelectionBtnState extends State<MBSquareSelectionBtn> {
               spacing: AppSizes.xs,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                if (widget.icon != null) widget.descriptionIcon!,
-                Text(
-                  widget.description,
-                  style: AppTextStyles.description.copyWith(color: AppColors.primaryDark),
+                if (widget.descriptionIcon != null) widget.descriptionIcon!,
+                Flexible(
+                  child: Text(
+                    widget.description,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.description.copyWith(color: AppColors.primaryDark),
+                  ),
                 )
               ],
             ),
