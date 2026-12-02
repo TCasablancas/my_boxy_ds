@@ -21,7 +21,7 @@ class MBCheckoutTileValue extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(vertical: 8.0),
+      // padding: EdgeInsets.symmetric(vertical: 4.0),
       decoration: BoxDecoration(
         border: isLast ?? false ? null : Border(
           bottom: BorderSide(
@@ -35,14 +35,14 @@ class MBCheckoutTileValue extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           Text(
-              title,
-              style: TextStyle(
-                  fontFamily: 'Lexend',
-                  fontWeight: FontWeight.w300,
-                  fontSize: 14,
-                  color: AppColors.grey500,
-                  letterSpacing: -0.2
-              )
+            title,
+            style: TextStyle(
+                fontFamily: 'Lexend',
+                fontWeight: FontWeight.w300,
+                fontSize: 14,
+                color: AppColors.grey500,
+                letterSpacing: -0.2
+            )
           ),
           const Spacer(),
           Padding(

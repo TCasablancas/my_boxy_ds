@@ -5,13 +5,15 @@ class MBCheckoutItemTile extends StatelessWidget {
 
   final IconData? icon;
   final String label;
-  final String description;
+  final String? description;
+  final int? lines;
 
   const MBCheckoutItemTile({
     super.key,
     this.icon,
     required this.label,
-    required this.description
+    this.description,
+    this.lines,
   });
 
   @override
@@ -23,7 +25,7 @@ class MBCheckoutItemTile extends StatelessWidget {
         if (icon != null)
           Padding(
             padding: EdgeInsets.only(right: AppSizes.small, top: AppSizes.xs),
-            child: Icon(icon, color: AppColors.primaryDark, size: 16),
+            child: Icon(icon, color: AppColors.primary, size: 16),
           ),
         Column(
           spacing: 4.0,
@@ -32,14 +34,15 @@ class MBCheckoutItemTile extends StatelessWidget {
             Text(
                 label,
                 style: AppTextStyles.bodyMedium.copyWith(
-                  fontWeight: FontWeight.w600,
+                  fontWeight: FontWeight.w500,
                   letterSpacing: -0.2,
                   color: AppColors.neutral900
                 )
             ),
             Text(
-                description,
-                style: AppTextStyles.bodyMedium.copyWith(
+                description ?? '',
+                maxLines: lines ?? null,
+                style: AppTextStyles.description.copyWith(
                   fontFamily: 'Lexend',
                   fontWeight: FontWeight.w300,
                   letterSpacing: -0.2,

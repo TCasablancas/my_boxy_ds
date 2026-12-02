@@ -5,6 +5,7 @@ enum HomeDestination {
   cameraTest('/buttons/camera-test'),
   checkoutTileContainer('/containers/checkout'),
   cartItemTile('/tiles/cart-item'),
+  cartCard('/cards/cart'),
   onboardingCaroulsel('/carousels/onboarding'),
   allTags('/tags/all');
 
@@ -20,6 +21,7 @@ enum HomeDestination {
       '/buttons/camera-test' => cameraTest,
       '/containers/checkout' => checkoutTileContainer,
       '/tiles/cart-item' => cartItemTile,
+      '/cards/cart' => cartCard,
       '/carousels/onboarding' => onboardingCaroulsel,
       '/tags/all' => allTags,
       _ => throw ArgumentError.value(

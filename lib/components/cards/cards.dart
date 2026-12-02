@@ -1,4 +1,5 @@
 export 'mb_blurred_card.dart';
+export 'mb_cart_card.dart';
 export 'mb_carousel_store_products.dart';
 export 'mb_coupon_card.dart';
 export 'mb_inline_info_card.dart';

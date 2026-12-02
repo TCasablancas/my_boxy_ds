@@ -34,6 +34,12 @@
       },
       {
         "icon": "person",
+        "label": "Cart Card",
+        "actionIcon": "chevron_right",
+        "path": "/cards/cart"
+      },
+      {
+        "icon": "person",
         "label": "Carrossel Tipo Onboarding",
         "actionIcon": "chevron_right",
         "path": "/carousels/onboarding"

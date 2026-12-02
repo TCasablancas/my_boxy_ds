@@ -20,6 +20,7 @@ Modelo:
 ## Não lançado
 
 ### Adicionado
+- `MBCartCard` (`cards/mb_cart_card.dart`): item do carrinho em card para grade de duas colunas — foto com selo (`badge`) e botão redondo de opções (`onTapOptions`), preço em pílula sobre a foto, título, subtítulo, descrição e `MBMainCounter` embaixo (lixeira em 1 via `onRemove`). Tocar alterna a seleção (`isSelected`, borda `AppColors.primaryLight`).
 - `MBTextInput` (`input/mb_text_input.dart`): campo de texto de uma linha, com altura fixa e suporte a rodapé.
 
 ### Alterado
