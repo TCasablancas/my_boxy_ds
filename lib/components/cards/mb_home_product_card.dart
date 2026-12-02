@@ -25,10 +25,12 @@ class MBHomeProductCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(16),
-        child: MBBoxRoundedContainer(
-          padding: EdgeInsets.zero,
+      child: MBBoxRoundedContainer(
+        hasShadow: true,
+        padding: EdgeInsets.zero,
+        // O recorte fica dentro do container para não cortar a sombra
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
