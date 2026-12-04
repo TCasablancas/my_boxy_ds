@@ -13,3 +13,4 @@ export 'mb_review_count_text.dart';
 export 'mb_user_favorite_card.dart';
 export 'mb_category_hero_card.dart';
 export 'mb_category_tile_card.dart';
+export 'mb_category_image_card.dart';
