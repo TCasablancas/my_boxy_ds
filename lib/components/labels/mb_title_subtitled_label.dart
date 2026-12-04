@@ -8,6 +8,7 @@ class MBTitleSubtitled extends StatelessWidget {
   final String title;
   final String description;
   final Color? color;
+  final Color? descriptionColor;
   final TextAlign textAlign;
   final MBTitleSubtitledLabelType type;
   final EdgeInsetsGeometry? padding;
@@ -17,6 +18,7 @@ class MBTitleSubtitled extends StatelessWidget {
     this.title = '',
     this.description = '',
     this.color = const Color(0xFF424242),
+    this.descriptionColor,
     this.textAlign = TextAlign.left,
     this.type = MBTitleSubtitledLabelType.defaultType,
     this.padding,
@@ -64,7 +66,7 @@ class MBTitleSubtitled extends StatelessWidget {
                 textAlign: textAlign,
                 style: AppTextStyles.labelSmall.copyWith(
                   letterSpacing: -0.5,
-                  color: AppColors.grey500
+                  color: descriptionColor ?? AppColors.grey500
                 )
                 // TextStyle(
                 //   fontSize: _descriptionStyle.fontSize,
