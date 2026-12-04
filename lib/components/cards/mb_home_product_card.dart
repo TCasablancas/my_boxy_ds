@@ -6,9 +6,6 @@ import 'package:my_boxy_ds/components/containers/mb_box_rounded_container.dart';
 import 'package:my_boxy_ds/components/containers/mb_product_card_image_container.dart';
 import 'package:my_boxy_ds/components/labels/mb_title_subtitled_label.dart';
 import 'package:my_boxy_ds/my_boxy_ds.dart';
-import 'package:my_boxy_ds/ui/design_tokens/design_tokens.dart';
-
-import '../buttons/mb_favorite_btn.dart';
 
 class MBHomeProductCard extends StatelessWidget {
 
