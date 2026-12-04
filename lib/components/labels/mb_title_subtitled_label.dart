@@ -32,15 +32,6 @@ class MBTitleSubtitled extends StatelessWidget {
     MBTitleSubtitledLabelType.header => AppTypography.h2,
   };
 
-  TextStyle get _descriptionStyle => switch (type) {
-    MBTitleSubtitledLabelType.defaultType => AppTypography.description,
-    MBTitleSubtitledLabelType.small => AppTypography.switchTag,
-    MBTitleSubtitledLabelType.big => AppTypography.body1.copyWith(
-      letterSpacing: -0.5
-    ),
-    MBTitleSubtitledLabelType.header => AppTypography.h3,
-  };
-
   @override
   Widget build(BuildContext context) {
     return Padding(

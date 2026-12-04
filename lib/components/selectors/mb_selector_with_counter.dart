@@ -109,7 +109,7 @@ class MBSelectorWithCounter extends StatelessWidget {
                             letterSpacing: -0.5,
                           ),
                         ),
-                        const SizedBox(height: AppSizes.medium),
+                        const SizedBox(height: AppSizes.small),
                         MBMainCounter(
                           count: count,
                           counterSize: 24,

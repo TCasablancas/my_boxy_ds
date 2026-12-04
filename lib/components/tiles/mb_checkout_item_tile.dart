@@ -41,7 +41,7 @@ class MBCheckoutItemTile extends StatelessWidget {
             ),
             Text(
                 description ?? '',
-                maxLines: lines ?? null,
+                maxLines: lines,
                 style: AppTextStyles.description.copyWith(
                   fontFamily: 'Lexend',
                   fontWeight: FontWeight.w300,
