@@ -1,4 +1,3 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:my_boxy_ds/my_boxy_ds.dart';
@@ -12,9 +11,9 @@ class MBSellerBottomMenu extends StatelessWidget {
     required this.onMessagesTap,
     required this.onMenuTap,
     this.salesLabel = 'Minhas vendas',
-    this.walletLabel = 'Carteira',
-    this.addProductLabel = 'Adicionar produto',
-    this.messagesLabel = 'Mensagens',
+    this.walletLabel = 'Minha carteira',
+    this.addProductLabel = 'Novo produto',
+    this.messagesLabel = 'Chat',
     this.menuLabel = 'Menu',
   });
 
@@ -29,59 +28,30 @@ class MBSellerBottomMenu extends StatelessWidget {
   final String messagesLabel;
   final String menuLabel;
 
-  static const double _buttonSize = 44;
-  static const double _addButtonSize = 52;
-
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(16),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 3.0, sigmaY: 3.0),
-        child: Container(
-          height: 80,
-          padding: const EdgeInsets.only(bottom: 16.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            spacing: AppSizes.small,
-            children: [
-              _button(LucideIcons.receipt_text, salesLabel, onSalesTap),
-              _button(LucideIcons.wallet, walletLabel, onWalletTap),
-              Semantics(
-                button: true,
-                label: addProductLabel,
-                excludeSemantics: true,
-                child: MBRoundedIconButton(
-                  icon: LucideIcons.plus,
-                  iconColor: AppColors.white,
-                  backgroundColor: AppColors.primary,
-                  width: _addButtonSize,
-                  height: _addButtonSize,
-                  onPressed: onAddProductTap,
-                ),
-              ),
-              _button(LucideIcons.message_square_dot, messagesLabel, onMessagesTap),
-              _button(LucideIcons.text_align_justify, menuLabel, onMenuTap),
-            ],
-          ),
+    return MBBottomMenuBar(
+      leading: [
+        MBBottomMenuIconButton(icon: LucideIcons.receipt_text, label: salesLabel, onTap: onSalesTap),
+        MBBottomMenuIconButton(icon: LucideIcons.message_square_dot, label: messagesLabel, onTap: onMessagesTap),
+        MBBottomMenuIconButton(icon: LucideIcons.text_align_justify, label: menuLabel, onTap: onMenuTap),
+      ],
+      trailing: [
+        MBBottomMenuIconButton(
+          icon: LucideIcons.wallet,
+          label: walletLabel,
+          onTap: onWalletTap,
+          backgroundColor: AppColors.primaryLight,
         ),
-      ),
-    );
-  }
-
-  Widget _button(IconData icon, String label, VoidCallback onTap) {
-    return Semantics(
-      button: true,
-      label: label,
-      excludeSemantics: true,
-      child: MBRoundedIconButton(
-        icon: icon,
-        iconColor: AppColors.primary,
-        backgroundColor: AppColors.white,
-        width: _buttonSize,
-        height: _buttonSize,
-        onPressed: onTap,
-      ),
+        MBBottomMenuIconButton(
+          icon: LucideIcons.plus,
+          label: addProductLabel,
+          onTap: onAddProductTap,
+          iconColor: AppColors.white,
+          backgroundColor: AppColors.primary,
+          size: 52,
+        ),
+      ],
     );
   }
 }

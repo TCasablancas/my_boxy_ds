@@ -4,38 +4,86 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:my_boxy_ds/components/containers/mb_main_view.dart';
 import 'package:my_boxy_ds/my_boxy_ds.dart';
 
-void main() {
-  testWidgets('cinco atalhos, cada um chama o seu callback e não há carrinho', (tester) async {
-    final taps = <String>[];
-    await tester.pumpWidget(MaterialApp(
-      home: Scaffold(
-        body: Align(
-          alignment: Alignment.bottomCenter,
-          child: MBSellerBottomMenu(
-            onSalesTap: () => taps.add('sales'),
-            onWalletTap: () => taps.add('wallet'),
-            onAddProductTap: () => taps.add('add'),
-            onMessagesTap: () => taps.add('messages'),
-            onMenuTap: () => taps.add('menu'),
-          ),
-        ),
-      ),
-    ));
+Widget _host(Widget menu) => MaterialApp(
+      home: Scaffold(body: Align(alignment: Alignment.bottomCenter, child: menu)),
+    );
 
-    expect(find.byType(MBRoundedIconButton), findsNWidgets(5));
+List<IconData> _icons(WidgetTester tester, String block) => tester
+    .widgetList<Icon>(find.descendant(of: find.byKey(ValueKey('mb-bottom-menu-$block')), matching: find.byType(Icon)))
+    .map((icon) => icon.icon!)
+    .toList();
+
+void main() {
+  testWidgets('vendedor: auxiliares à esquerda e principais à direita, cada um com o seu callback', (tester) async {
+    final taps = <String>[];
+    await tester.pumpWidget(_host(MBSellerBottomMenu(
+      onSalesTap: () => taps.add('sales'),
+      onWalletTap: () => taps.add('wallet'),
+      onAddProductTap: () => taps.add('add'),
+      onMessagesTap: () => taps.add('chat'),
+      onMenuTap: () => taps.add('menu'),
+    )));
+
+    expect(_icons(tester, 'leading'), [LucideIcons.receipt_text, LucideIcons.message_square_dot, LucideIcons.text_align_justify]);
+    expect(_icons(tester, 'trailing'), [LucideIcons.wallet, LucideIcons.plus]);
+    expect(
+      tester.getCenter(find.byIcon(LucideIcons.text_align_justify)).dx,
+      lessThan(tester.getCenter(find.byIcon(LucideIcons.wallet)).dx),
+    );
     expect(find.byType(MBFloatingCartButton), findsNothing);
 
-    for (final icon in [
-      LucideIcons.receipt_text,
-      LucideIcons.wallet,
-      LucideIcons.plus,
-      LucideIcons.message_square_dot,
-      LucideIcons.text_align_justify,
-    ]) {
-      await tester.tap(find.byIcon(icon));
+    for (final label in ['Minhas vendas', 'Chat', 'Menu', 'Minha carteira', 'Novo produto']) {
+      await tester.tap(find.bySemanticsLabel(label));
     }
-    expect(taps, ['sales', 'wallet', 'add', 'messages', 'menu']);
-    expect(find.bySemanticsLabel('Adicionar produto'), findsOneWidget);
+    expect(taps, ['sales', 'chat', 'menu', 'wallet', 'add']);
+    expect(find.bySemanticsLabel('Novo produto'), findsOneWidget);
+  });
+
+  testWidgets('usuário: compras, chats e menu à esquerda; loja e carrinho à direita', (tester) async {
+    final taps = <String>[];
+    await tester.pumpWidget(_host(MBBottomFixedMenu(
+      onOrdersTap: () => taps.add('orders'),
+      onChatTap: () => taps.add('chat'),
+      onMenuTap: () => taps.add('menu'),
+      onStoreTap: () => taps.add('store'),
+      onCartTap: () => taps.add('cart'),
+      cartItemsCount: 2,
+    )));
+
+    expect(_icons(tester, 'leading'), [LucideIcons.package_check, LucideIcons.message_square_dot, LucideIcons.text_align_justify]);
+    expect(_icons(tester, 'trailing').first, LucideIcons.store);
+    expect(find.descendant(of: find.byKey(const ValueKey('mb-bottom-menu-trailing')), matching: find.byType(MBFloatingCartButton)), findsOneWidget);
+
+    for (final label in ['Minhas compras', 'Chats', 'Menu', 'Loja']) {
+      await tester.tap(find.bySemanticsLabel(label));
+    }
+    await tester.tap(find.byType(MBFloatingCartButton));
+    expect(taps, ['orders', 'chat', 'menu', 'store', 'cart']);
+  });
+
+  testWidgets('fundo some no topo: gradiente começa transparente e o blur cresce em faixas contíguas', (tester) async {
+    await tester.pumpWidget(_host(const MBBottomFixedMenu()));
+
+    final bar = tester.getRect(find.byType(MBBottomMenuBar));
+    final blurs = find.byType(BackdropFilter);
+    expect(blurs, findsNWidgets(3));
+    final rects = [for (var i = 0; i < 3; i++) tester.getRect(blurs.at(i))];
+    final sigmas = [
+      for (var i = 0; i < 3; i++) tester.widget<BackdropFilter>(blurs.at(i)).filter.toString(),
+    ];
+    expect(rects.first.top, greaterThan(bar.top));
+    expect(rects.last.bottom, bar.bottom);
+    for (var i = 1; i < 3; i++) {
+      expect(rects[i].top, rects[i - 1].bottom);
+    }
+    expect(sigmas.toSet().length, 3);
+
+    final box = tester.widget<DecoratedBox>(
+      find.descendant(of: find.byType(MBBottomMenuBar), matching: find.byType(DecoratedBox)).first,
+    );
+    final gradient = (box.decoration as BoxDecoration).gradient! as LinearGradient;
+    expect(gradient.colors.first.a, 0);
+    expect(gradient.colors.last.a, greaterThan(0.8));
   });
 
   testWidgets('MBMainView usa o bottomMenu no lugar do menu padrão', (tester) async {
@@ -57,12 +105,22 @@ void main() {
     expect(find.byType(MBBottomFixedMenu), findsNothing);
   });
 
-  testWidgets('MBMainView sem bottomMenu mantém o menu padrão', (tester) async {
-    await tester.pumpWidget(const MaterialApp(
-      home: MBMainView(hasAppBar: false, child: SizedBox.expand()),
+  testWidgets('MBMainView repassa os callbacks do menu padrão', (tester) async {
+    final taps = <String>[];
+    await tester.pumpWidget(MaterialApp(
+      home: MBMainView(
+        hasAppBar: false,
+        onOrdersTap: () => taps.add('orders'),
+        onChatTap: () => taps.add('chat'),
+        onStoreTap: () => taps.add('store'),
+        child: const SizedBox.expand(),
+      ),
     ));
 
-    expect(find.byType(MBBottomFixedMenu), findsOneWidget);
     expect(find.byType(MBSellerBottomMenu), findsNothing);
+    for (final label in ['Minhas compras', 'Chats', 'Loja']) {
+      await tester.tap(find.bySemanticsLabel(label));
+    }
+    expect(taps, ['orders', 'chat', 'store']);
   });
 }
