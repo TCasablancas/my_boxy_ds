@@ -17,8 +17,9 @@ class MBMainView extends StatefulWidget {
   final bool? hasAppBar;
   final bool? hasBottomMenu;
   final bool blurAppBarOnScroll;
-  final IconData? extraActionIcon;
-  final VoidCallback? onExtraActionTap;
+  final VoidCallback? onStoreTap;
+  final VoidCallback? onOrdersTap;
+  final VoidCallback? onChatTap;
   final VoidCallback? onCartTap;
   final VoidCallback? onMenuTap;
   final Widget? bottomMenu;
@@ -46,8 +47,9 @@ class MBMainView extends StatefulWidget {
     this.hasAppBar,
     this.hasBottomMenu,
     this.blurAppBarOnScroll = false,
-    this.extraActionIcon,
-    this.onExtraActionTap,
+    this.onStoreTap,
+    this.onOrdersTap,
+    this.onChatTap,
     this.onCartTap,
     this.onMenuTap,
     this.bottomMenu,
@@ -197,8 +199,9 @@ class _MBMainViewState extends State<MBMainView> {
                 Positioned(
                   bottom: 0, left: 0, right: 0,
                   child: widget.bottomMenu ?? MBBottomFixedMenu(
-                    extraActionIcon: widget.extraActionIcon,
-                    onExtraActionTap: widget.onExtraActionTap,
+                    onStoreTap: widget.onStoreTap,
+                    onOrdersTap: widget.onOrdersTap,
+                    onChatTap: widget.onChatTap,
                     onCartTap: widget.onCartTap,
                     cartItemsCount: widget.cartItemsCount,
                     onMenuTap: widget.onMenuTap ?? _floatingMenuController.toggle,

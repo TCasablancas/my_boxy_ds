@@ -1,0 +1,125 @@
+import 'dart:ui';
+
+import 'package:flutter/material.dart';
+import 'package:my_boxy_ds/my_boxy_ds.dart';
+
+class MBBottomMenuBar extends StatelessWidget {
+  const MBBottomMenuBar({
+    super.key,
+    required this.leading,
+    required this.trailing,
+    this.backgroundColor = AppColors.lightBackground,
+  });
+
+  final List<Widget> leading;
+  final List<Widget> trailing;
+  final Color backgroundColor;
+
+  static const double fadeHeight = 48;
+  static const double buttonAreaHeight = 80;
+  static const double height = fadeHeight + buttonAreaHeight;
+  static const List<({double top, double sigma})> _blurSteps = [
+    (top: 0.15, sigma: 0.8),
+    (top: 0.3, sigma: 1.6),
+    (top: 0.45, sigma: 3.0),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: height,
+      child: BackdropGroup(
+        child: Stack(
+          children: [
+            for (var i = 0; i < _blurSteps.length; i++)
+              Positioned(
+                top: height * _blurSteps[i].top,
+                left: 0,
+                right: 0,
+                bottom: i + 1 < _blurSteps.length ? height * (1 - _blurSteps[i + 1].top) : 0,
+                child: IgnorePointer(
+                  child: ClipRect(
+                    child: BackdropFilter.grouped(
+                      filter: ImageFilter.blur(sigmaX: _blurSteps[i].sigma, sigmaY: _blurSteps[i].sigma),
+                      child: const SizedBox.expand(),
+                    ),
+                  ),
+                ),
+              ),
+            Positioned.fill(
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      stops: const [0.0, 0.25, 0.55, 1.0],
+                      colors: [
+                        backgroundColor.withValues(alpha: 0.0),
+                        backgroundColor.withValues(alpha: 0.3),
+                        backgroundColor.withValues(alpha: 0.7),
+                        backgroundColor.withValues(alpha: 0.88),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: buttonAreaHeight,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(AppSizes.medium, 0, AppSizes.medium, AppSizes.medium),
+                child: Row(
+                  children: [
+                    Row(key: const ValueKey('mb-bottom-menu-leading'), spacing: AppSizes.small, children: leading),
+                    const Spacer(),
+                    Row(key: const ValueKey('mb-bottom-menu-trailing'), spacing: AppSizes.small, children: trailing),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class MBBottomMenuIconButton extends StatelessWidget {
+  const MBBottomMenuIconButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.iconColor = AppColors.primary,
+    this.backgroundColor = AppColors.white,
+    this.size = 44,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback? onTap;
+  final Color iconColor;
+  final Color backgroundColor;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: MBRoundedIconButton(
+        icon: icon,
+        iconColor: iconColor,
+        backgroundColor: backgroundColor,
+        width: size,
+        height: size,
+        onPressed: () => onTap?.call(),
+      ),
+    );
+  }
+}
