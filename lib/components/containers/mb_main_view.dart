@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:my_boxy_ds/components/buttons/mb_header_action_btn.dart';
 import 'package:my_boxy_ds/components/menus/mb_flow_bottom_menu.dart';
 import 'package:my_boxy_ds/my_boxy_ds.dart';
-// import 'package:my_boxy_ds/ui/mb_typography.dart';
-// import 'package:my_boxy_ds/ui/mb_design_tokens.dart';
 
 class MBMainView extends StatefulWidget {
   final String? viewTitle;
@@ -23,8 +21,8 @@ class MBMainView extends StatefulWidget {
   final VoidCallback? onExtraActionTap;
   final VoidCallback? onCartTap;
   final VoidCallback? onMenuTap;
+  final Widget? bottomMenu;
 
-  /// Itens no carrinho, repassados ao badge do [MBBottomFixedMenu].
   final int? cartItemsCount;
   final Widget? floatingBottomMenu;
   final MBFloatingMenuController? floatingMenuController;
@@ -52,6 +50,7 @@ class MBMainView extends StatefulWidget {
     this.onExtraActionTap,
     this.onCartTap,
     this.onMenuTap,
+    this.bottomMenu,
     this.cartItemsCount,
     this.floatingBottomMenu,
     this.floatingMenuController,
@@ -73,10 +72,6 @@ class _MBMainViewState extends State<MBMainView> {
   bool _isAppBarScrolled = false;
   bool _displayBottomDisclaimer = false;
 
-  // TextStyle _appBarStyle() {
-  //   return AppTypography.body1Fn(Colors.grey[500]!, FontWeight.w700);
-  // }
-
   bool _handleScrollNotification(ScrollNotification notification) {
     if (!widget.blurAppBarOnScroll ||
         notification.depth != 0 ||
@@ -89,7 +84,6 @@ class _MBMainViewState extends State<MBMainView> {
       setState(() => _isAppBarScrolled = isScrolled);
     }
 
-    // `atEdge` também é true no topo; aqui só interessa o fim da lista.
     final metrics = notification.metrics;
     final reachedBottom = metrics.maxScrollExtent > 0 && metrics.pixels >= metrics.maxScrollExtent;
     if (reachedBottom != _displayBottomDisclaimer) {
@@ -107,7 +101,6 @@ class _MBMainViewState extends State<MBMainView> {
       curve: Curves.easeOut,
       tween: Tween<double>(begin: 0, end: _isAppBarScrolled ? 1 : 0),
       builder: (context, value, child) {
-        // No topo não há blur: o BackdropFilter custa caro mesmo com sigma 0.
         if (value == 0) return ColoredBox(color: backgroundColor);
         return ClipRect(
           child: BackdropFilter(
@@ -203,7 +196,7 @@ class _MBMainViewState extends State<MBMainView> {
               if (widget.hasBottomMenu ?? true)
                 Positioned(
                   bottom: 0, left: 0, right: 0,
-                  child: MBBottomFixedMenu(
+                  child: widget.bottomMenu ?? MBBottomFixedMenu(
                     extraActionIcon: widget.extraActionIcon,
                     onExtraActionTap: widget.onExtraActionTap,
                     onCartTap: widget.onCartTap,
@@ -223,7 +216,7 @@ class _MBMainViewState extends State<MBMainView> {
             color: widget.footerContainerShadow ?? Colors.grey.withAlpha(60),
             spreadRadius: 2,
             blurRadius: 10,
-            offset: const Offset(0, -2), // changes position of shadow
+            offset: const Offset(0, -2),
           ),
         ],
         border: null
