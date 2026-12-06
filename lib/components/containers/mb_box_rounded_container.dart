@@ -35,16 +35,24 @@ class MBBoxRoundedContainer extends StatelessWidget {
         color: background ?? AppColors.white,
         borderRadius: borderRadius ?? BorderRadius.circular(16),
         border: border,
-        boxShadow: [
-          ?hasShadow ? BoxShadow(
-            color: shadowColor?.withAlpha(20) ?? AppColors.grey300,
-            spreadRadius: 2,
-            blurRadius: 6,
-            offset: Offset(0, 3),
-          ) : null,
-        ]
+        boxShadow: hasShadow
+            ? [
+                BoxShadow(
+                  color: shadowColor?.withAlpha(20) ?? AppColors.grey300,
+                  spreadRadius: 2,
+                  blurRadius: 12,
+                  offset: Offset(0, 6),
+                ),
+                BoxShadow(
+                  color: shadowColor?.withAlpha(140) ?? AppColors.grey300,
+                  spreadRadius: 2,
+                  blurRadius: 6,
+                  offset: Offset(0, 3),
+                ),
+              ]
+            : null,
       ),
       child: child
-    );  
+    );
   }
 }

@@ -21,8 +21,6 @@ class MBProductDetailHeader extends StatelessWidget {
     this.onTap,
   });
 
-  /// Sem [location] e sem [rating] a linha de localização/nota some (ex.: cabeçalho
-  /// só com foto e nome do produto). Sem [onTap] não mostra a seta.
   bool get _hasDetails => location != null || rating != null;
 
   @override
@@ -61,17 +59,24 @@ class MBProductDetailHeader extends StatelessWidget {
                     if (_hasDetails) Row(
                       spacing: 2,
                       children: [
-                        MBSimpleLocationContainer(location: '$location  • '),
-                        Icon(Icons.star_rounded, size: 10, color: AppColors.warning,),
-                        Text(
-                          rating ?? '',
-                          style: AppTextStyles.appBarTitle.copyWith(
-                            letterSpacing: -0.5,
-                            fontSize: 12,
-                            height: 1.4,
-                            color: AppColors.grey900
+                        if (location != null)
+                          Flexible(
+                            child: MBSimpleLocationContainer(
+                              location: rating != null ? '$location  • ' : location!,
+                            ),
                           ),
-                        )
+                        if (rating != null) ...[
+                          Icon(Icons.star_rounded, size: 10, color: AppColors.warning,),
+                          Text(
+                            rating!,
+                            style: AppTextStyles.appBarTitle.copyWith(
+                              letterSpacing: -0.5,
+                              fontSize: 12,
+                              height: 1.4,
+                              color: AppColors.grey900
+                            ),
+                          ),
+                        ],
                       ],
                     )
                   ],
