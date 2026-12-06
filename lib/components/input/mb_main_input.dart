@@ -4,10 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 
-// import '../../ui/mb_box_decorations.dart';
 import '../../ui/design_tokens/design_tokens.dart';
-// import '../../ui/mb_input_decorations.dart';
-// import '../../ui/mb_typography.dart';
 
 enum MBInputFieldType {
   generic,
@@ -339,13 +336,13 @@ class _MBMainInputState extends State<MBMainInput> {
 
   ({Color border, Color background}) get _visualState {
     if (widget.readOnly) {
-      return (border: Colors.grey[400]!, background: Colors.grey[300]!);
+      return (border: AppColors.grey300, background: AppColors.grey200);
     }
     if (_effectiveError != null) {
       return (border: AppColors.error, background: AppColors.errorLight);
     }
     if (!_focusNode.hasFocus || widget.controller.text.isEmpty) {
-      return (border: Colors.grey[400]!, background: Colors.grey[300]!);
+      return (border: AppColors.grey300, background: AppColors.grey200);
     }
     if (widget.fieldType == MBInputFieldType.usernameOrEmail && _isValid) {
       return (border: AppColors.focus, background: AppColors.focusLight);
@@ -403,14 +400,13 @@ class _MBMainInputState extends State<MBMainInput> {
               child: AnimatedContainer(
                 duration: _duration,
                 decoration: BoxDecoration(
-                    color: widget.backgroundColor ?? (widget.readOnly ? AppColors.grey300 : AppColors.white),
-                    border: widget.border ?? Border.all(
-                      color: state.border,
-                      width: 1.5,
-                    ),
-                    borderRadius: AppRadius.allLg
+                  color: widget.backgroundColor ?? (widget.readOnly ? AppColors.grey300 : AppColors.white),
+                  border: widget.border ?? Border.all(
+                    color: state.border,
+                    width: 1.5,
+                  ),
+                  borderRadius: AppRadius.allLg
                 ),
-                //AppBoxDecorations.borderedBoxDecoration(state.border),
                 child: Column(
                   children: [
                     SizedBox(
@@ -421,17 +417,18 @@ class _MBMainInputState extends State<MBMainInput> {
                           widget.label,
                           textAlign: TextAlign.left,
                           style: AppTextStyles.priceInstallment.copyWith(
-                            letterSpacing: -0.5,
+                            letterSpacing: -0.3,
                             color: AppColors.grey500,
+                            fontWeight: FontWeight.w300,
                             fontFamily: AppFonts.primary
                           )
                         ),
                       ),
                     ),
                     Padding(
-                      padding: const EdgeInsets.only(bottom: 4),
+                      padding: const EdgeInsets.only(bottom: 0),
                       child: SizedBox(
-                        height: widget.height ?? 32,
+                        height: widget.height ?? 26,
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
@@ -449,6 +446,7 @@ class _MBMainInputState extends State<MBMainInput> {
                                   ),
                                   style: AppTextStyles.bodyLarge.copyWith(
                                     letterSpacing: -0.5,
+                                    fontWeight: FontWeight.w300,
                                     fontFamily: widget.isNumber ?? false ? 'SFMono' : 'Lexend'
                                   ),
                                   decoration: InputDecoration(

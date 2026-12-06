@@ -59,7 +59,6 @@ class _MBHeaderActionBtn extends State<MBHeaderActionBtn> with SingleTickerProvi
           decoration: BoxDecoration(
             color: AppColors.white,
             borderRadius: AppRadius.allLarge,
-            boxShadow: AppShadows.cardStrong,
           ),
           child: Icon(widget.icon, size: 16, color: AppColors.grey500),
         ),

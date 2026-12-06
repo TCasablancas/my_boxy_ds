@@ -35,7 +35,7 @@ void main() {
     expect(find.text('Aceite os termos'), findsOneWidget);
     expect(find.text('Para criar sua conta.'), findsOneWidget);
     expect(find.byIcon(LucideIcons.x), findsOneWidget);
-    expect(find.byIcon(Icons.error_rounded), findsOneWidget);
+    expect(find.byIcon(LucideIcons.square_exclamation_point), findsOneWidget);
   });
 
   testWidgets('fecha sozinho depois de 6 s, com a linha de tempo diminuindo', (tester) async {

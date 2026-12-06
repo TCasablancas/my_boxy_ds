@@ -28,28 +28,6 @@ class MBMainBottomsheet extends StatefulWidget {
     this.actions,
   });
 
-  /// Abre o bottom sheet. O resultado de [Navigator.pop] completa o Future.
-  ///
-  /// Sem [entrypoint], exibe [child]. Com [entrypoint], [asyncBuilder] decide
-  /// como apresentar os estados e erros da chamada, em vez de [child].
-  /// O bottom sheet pode ser fechado enquanto a chamada ainda está pendente.
-  /// [entrypoint] é executado uma vez por abertura e pode retornar um valor
-  /// síncrono ou um Future. Os dois parâmetros devem ser informados juntos.
-  ///
-  /// ```dart
-  /// MBMainBottomsheet.show<void>(
-  ///   context,
-  ///   child: const SizedBox.shrink(),
-  ///   entrypoint: () => loadMessage(),
-  ///   asyncBuilder: (context, snapshot) {
-  ///     if (snapshot.hasError) return const Text('Erro ao carregar');
-  ///     if (snapshot.connectionState != ConnectionState.done) {
-  ///       return const CircularProgressIndicator();
-  ///     }
-  ///     return Text(snapshot.data as String);
-  ///   },
-  /// );
-  /// ```
   static Future<T?> show<T>(BuildContext context, {
     String? title,
     String? description,
@@ -200,11 +178,6 @@ class _MBMainBottomsheetState extends State<MBMainBottomsheet> {
     _dragAccum += details.delta.dy;
   }
 
-  /// Ignores where the finger let go — only the drag direction (past a
-  /// threshold) matters, and it always steps exactly one position through
-  /// the ordered stops: adaptive -> half -> full, and back down again.
-  /// The displayed height is derived from [_snapIndex] alone (see build),
-  /// so it is always a finite value — never interpolated from/to unbounded.
   void _onResizeDragEnd(DragEndDetails details) {
     final velocity = details.primaryVelocity ?? 0;
     final draggedUp =
@@ -239,8 +212,7 @@ class _MBMainBottomsheetState extends State<MBMainBottomsheet> {
     final maxHeight = screenHeight * 0.9;
     final animation = widget.transitionAnimation ?? const AlwaysStoppedAnimation(1.0);
     final expandableHeight = _isExpandable
-      ? _heightForIndex(_snapIndex, screenHeight, maxHeight)
-      : null;
+      ? _heightForIndex(_snapIndex, screenHeight, maxHeight) : null;
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -253,18 +225,12 @@ class _MBMainBottomsheetState extends State<MBMainBottomsheet> {
         child: Stack(
           children: [
             Positioned.fill(
-              // Só escurece o fundo. Um BackdropFilter em tela cheia era
-              // recalculado a cada frame da abertura e enquanto a sheet
-              // ficava aberta (o mais caro de GPU no Flutter).
               child: FadeTransition(
                 opacity: animation,
                 child: const ColoredBox(color: Color.fromRGBO(0, 0, 0, 0.6)),
               ),
             ),
             if (_isExpandable)
-              // Off-screen probe: lays out the real header + content at the
-              // sheet's width, unconstrained height, purely to measure the
-              // natural "adaptive" size. Never touches the animated height.
               Positioned(
                 left: 8,
                 width: screenSize.width - 16,
@@ -301,16 +267,21 @@ class _MBMainBottomsheetState extends State<MBMainBottomsheet> {
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 320),
                       curve: Curves.fastOutSlowIn,
+                      padding: EdgeInsets.only(
+                        bottom: Platform.isAndroid ? AppSizes.medium : 0
+                      ),
+                      margin: EdgeInsets.only(
+                        bottom: Platform.isAndroid ? AppSizes.small : 0
+                      ),
                       width: double.infinity,
                       height: _isExpandable
-                        ? expandableHeight
-                        : widget.heightStyle == MBBottomsheetHeightStyle.full
+                        ? expandableHeight : widget.heightStyle == MBBottomsheetHeightStyle.full
                           ? maxHeight : null,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.vertical(
                           top: Radius.circular(16),
-                          bottom: Radius.circular(32),
+                          bottom: Radius.circular(Platform.isAndroid ? 16 : 32),
                         ),
                       ),
                       child: _isExpandable
@@ -395,7 +366,6 @@ class _MBMainBottomsheetState extends State<MBMainBottomsheet> {
   }
 
   Widget _buildExpandableContent() {
-    // Uma medição por frame no máximo, não um callback novo a cada build.
     if (!_measureScheduled) {
       _measureScheduled = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
