@@ -68,7 +68,7 @@ void main() {
     expect(find.byIcon(Icons.check), findsNothing);
   });
 
-  testWidgets('com size fica 112x112', (tester) async {
+  testWidgets('com size fica 112 de largura e 25% mais alto', (tester) async {
     await tester.pumpWidget(
       _wrap(
         Center(
@@ -77,10 +77,10 @@ void main() {
       ),
     );
 
-    expect(tester.getSize(find.byType(MBCategoryImageCard)), const Size(112, 112));
+    expect(tester.getSize(find.byType(MBCategoryImageCard)), const Size(112, 140));
   });
 
-  testWidgets('sem size ocupa a largura e fica quadrado', (tester) async {
+  testWidgets('sem size ocupa a largura e fica 25% mais alto', (tester) async {
     await tester.pumpWidget(
       _wrap(
         Center(
@@ -92,7 +92,7 @@ void main() {
       ),
     );
 
-    expect(tester.getSize(find.byType(MBCategoryImageCard)), const Size(100, 100));
+    expect(tester.getSize(find.byType(MBCategoryImageCard)), const Size(100, 125));
   });
 
   testWidgets('grade de 3 colunas em tela 320x640 sem exceção', (tester) async {

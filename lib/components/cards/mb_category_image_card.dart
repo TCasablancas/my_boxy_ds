@@ -17,6 +17,7 @@ class MBCategoryImageCard extends StatelessWidget {
   final bool isSelected;
   final double? size;
 
+  static const double heightFactor = 1.25;
   static const double _selectedBorderWidth = 2;
   static const double _gradientAlpha = 0.65;
 
@@ -61,8 +62,10 @@ class MBCategoryImageCard extends StatelessWidget {
                 title,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.snackBarTitle.copyWith(
+                style: AppTextStyles.appBarTitle.copyWith(
                   color: AppColors.white,
+                  fontWeight: FontWeight.w300,
+                  letterSpacing: -0.3,
                   height: 1.2,
                 ),
               ),
@@ -73,7 +76,7 @@ class MBCategoryImageCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     borderRadius: AppRadius.allMedium,
                     border: Border.all(
-                      color: AppColors.primaryDark,
+                      color: AppColors.primary,
                       width: _selectedBorderWidth,
                     ),
                   ),
@@ -96,9 +99,9 @@ class MBCategoryImageCard extends StatelessWidget {
 
     final size = this.size;
     if (size != null) {
-      return SizedBox(width: size, height: size, child: card);
+      return SizedBox(width: size, height: size * heightFactor, child: card);
     }
-    return AspectRatio(aspectRatio: 1, child: card);
+    return AspectRatio(aspectRatio: 1 / heightFactor, child: card);
   }
 }
 
@@ -111,7 +114,7 @@ class _SelectedCheck extends StatelessWidget {
       width: AppSizes.lg,
       height: AppSizes.lg,
       decoration: const BoxDecoration(
-        color: AppColors.primaryDark,
+        color: AppColors.primary,
         shape: BoxShape.circle,
       ),
       child: const Icon(
