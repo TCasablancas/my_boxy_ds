@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
-import 'package:my_boxy_ds/components/labels/mb_price_value_label.dart';
+import 'package:my_boxy_ds/components/labels/mb_price_pill.dart';
 import '../../ui/design_tokens/design_tokens.dart';
 import '../../ui/formatters/mb_brazilian_currency_formatter.dart';
 import '../buttons/mb_rounded_icon_btn.dart';
@@ -238,29 +238,10 @@ class _CartCardImage extends StatelessWidget {
             Positioned(
               bottom: AppSizes.small,
               left: AppSizes.small,
-              child: _PricePill(label: _formatPrice(price))
+              child: MBPricePill(label: _formatPrice(price))
             )
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _PricePill extends StatelessWidget {
-  const _PricePill({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: AppSizes.md, vertical: AppSizes.small),
-      decoration: const BoxDecoration(color: AppColors.grey100, borderRadius: AppRadius.allFull),
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        alignment: Alignment.centerLeft,
-        child: MBPriceValueLabel(price: label)
       ),
     );
   }
