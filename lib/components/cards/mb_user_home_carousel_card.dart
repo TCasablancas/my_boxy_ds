@@ -7,8 +7,6 @@ class MBUserHomeCarouselCard extends StatelessWidget {
   final MBHomeCarouselItem item;
   final double gap;
   final VoidCallback onPressed;
-
-  /// Opcional: imagem já montada (ex.: com cache). Sem ela, usa Image.network.
   final Widget? image;
 
   const MBUserHomeCarouselCard({
@@ -52,7 +50,6 @@ class MBUserHomeCarouselCard extends StatelessWidget {
                     top: 16, left: 24,
                     child: Container(
                       width: 260,
-                      // padding: const EdgeInsets.only(right: 24),
                       alignment: Alignment.topLeft,
                       child: Text(
                         item.title ?? '',

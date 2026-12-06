@@ -4,13 +4,6 @@ import 'package:my_boxy_ds/components/shimmer/home_shimmer/mb_shimmer_box.dart';
 import 'package:my_boxy_ds/ui/design_tokens/design_tokens.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 
-/// Header da home: logo, saudação, nome, @alias e local (cidade - UF).
-///
-/// Nome e alias truncam com reticências. Sem [userAlias] (visitante) a linha
-/// de baixo mostra só o local. [location] null esconde o local; com
-/// [onLocationTap], o local vira um botão (ex.: trocar cidade). [locationAction]
-/// é um convite curto depois do local (ex.: "Cadastrar endereço").
-/// [isLoading] troca os textos por skeleton, sem mostrar dado provisório.
 class MBHomeHeader extends StatelessWidget {
   final String userName;
   final String? userAlias;
@@ -38,12 +31,12 @@ class MBHomeHeader extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(AppSizes.medium, AppSizes.medium, AppSizes.medium, AppSizes.large),
       child: Row(
-        spacing: AppSizes.small,
+        spacing: AppSizes.md,
         children: [
           SvgPicture.asset(
             './assets/images/mb_icon.svg',
             package: 'my_boxy_ds',
-            width: 40, height: 40,
+            width: 34, height: 34,
           ),
           Expanded(
             child: isLoading ? const _HeaderSkeleton() : _HeaderTexts(header: this),
@@ -167,8 +160,6 @@ class _LocationLabel extends StatelessWidget {
         excludeSemantics: true,
         child: GestureDetector(
           onTap: onTap,
-          // borderRadius: AppRadius.allMedium,
-          // Alvo de toque mínimo de 32 de altura sem mudar o layout da linha
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: AppSizes.small),
             child: Align(alignment: Alignment.centerLeft, widthFactor: 1, child: label),

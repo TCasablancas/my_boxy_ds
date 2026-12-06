@@ -4,12 +4,13 @@ import 'package:my_boxy_ds/components/buttons/mb_icon_btn.dart';
 import 'package:my_boxy_ds/components/buttons/mb_pill_btn.dart';
 import 'package:my_boxy_ds/components/containers/mb_box_rounded_container.dart';
 import 'package:my_boxy_ds/ui/design_tokens/design_tokens.dart';
+import '../labels/mb_title_subtitled_label.dart';
 
 enum MBSnackbarType {
-  info(Icons.info_rounded, AppColors.focus),
-  warning(Icons.error_rounded, AppColors.warning),
-  success(Icons.check_circle_rounded, AppColors.success),
-  error(Icons.cancel_rounded, AppColors.errorStrong);
+  info(LucideIcons.info, AppColors.focus),
+  warning(LucideIcons.square_exclamation_point, AppColors.warning),
+  success(LucideIcons.circle_check, AppColors.success),
+  error(LucideIcons.circle_x, AppColors.errorStrong);
 
   const MBSnackbarType(this.icon, this.color);
 
@@ -63,6 +64,7 @@ class MBSnackbar extends StatelessWidget {
     _current?._remove();
     final overlay = Overlay.of(context, rootOverlay: true);
     final handle = MBSnackbarHandle._();
+
     handle._entry = OverlayEntry(
       builder: (context) => _MBSnackbarHost(
         handle: handle,
@@ -84,14 +86,19 @@ class MBSnackbar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hasDescription = description != null && description!.isNotEmpty;
+
     return Semantics(
       liveRegion: true,
       container: true,
       child: MBBoxRoundedContainer(
         padding: EdgeInsets.zero,
         borderRadius: AppRadius.allLarge,
-        border: Border.fromBorderSide(AppBorders.thin),
+        border: Border.all(
+          width: 1,
+          color: type.color.withAlpha(40)
+        ),
         hasShadow: true,
+        shadowColor: type.color,
         child: ClipRRect(
           borderRadius: AppRadius.allLarge,
           child: Column(
@@ -103,34 +110,22 @@ class MBSnackbar extends StatelessWidget {
                 ),
                 child: Row(
                   crossAxisAlignment: hasDescription
-                      ? CrossAxisAlignment.start
-                      : CrossAxisAlignment.center,
+                    ? CrossAxisAlignment.start : CrossAxisAlignment.center,
                   spacing: AppSizes.md,
                   children: [
                     Icon(type.icon, size: _iconSize, color: type.color),
                     Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        spacing: AppSizes.xs,
-                        children: [
-                          Text(
-                            title,
-                            style: AppTextStyles.snackBarTitle.copyWith(
-                              color: AppColors.textPrimary,
-                              letterSpacing: -0.3,
-                            ),
-                          ),
-                          if (hasDescription)
-                            Text(description!, style: AppTextStyles.description),
-                        ],
-                      ),
+                      child: MBTitleSubtitled(
+                        title: title,
+                        description: hasDescription ? description ?? '' : '',
+                        type: .small
+                      )
                     ),
                     if (_hasActions) _actions() else _closeButton(),
                   ],
                 ),
               ),
-              if (progress != null) _progressLine(),
+              if (progress != null) _progressLine()
             ],
           ),
         ),

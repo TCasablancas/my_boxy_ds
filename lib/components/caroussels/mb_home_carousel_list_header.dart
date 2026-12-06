@@ -15,8 +15,6 @@ class MBHomeCarouselItem {
   final String? storeName;
   final double? rating;
   final VoidCallback? onPressed;
-
-  /// Descrição da imagem para leitor de tela.
   final String? altText;
 
   const MBHomeCarouselItem({
@@ -31,16 +29,12 @@ class MBHomeCarouselItem {
   });
 }
 
-/// Monta a imagem de um card (ex.: com cache no app). Deve preencher o espaço
-/// e cuidar do próprio carregamento e erro.
 typedef MBCarouselImageBuilder = Widget Function(BuildContext context, MBHomeCarouselItem item);
 
 class MBHomeCarouselListHeader extends StatelessWidget {
   final List<MBHomeCarouselItem>? items;
   final Duration autoPlayDuration;
   final ValueChanged<MBHomeCarouselItem>? onPressItem;
-
-  /// Opcional: troca a imagem padrão (Image.network) do card.
   final MBCarouselImageBuilder? imageBuilder;
 
   const MBHomeCarouselListHeader({
@@ -54,7 +48,6 @@ class MBHomeCarouselListHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final visible = (items ?? const <MBHomeCarouselItem>[]).take(8).toList();
-    // Lista nova (ids diferentes) recria o carrossel do início
     return _HomeCarousel(
       key: ValueKey(visible.map((item) => item.id).join('|')),
       items: visible,
@@ -83,8 +76,7 @@ class _HomeCarousel extends StatefulWidget {
   State<_HomeCarousel> createState() => _HomeCarouselState();
 }
 
-class _HomeCarouselState extends State<_HomeCarousel>
-    with SingleTickerProviderStateMixin {
+class _HomeCarouselState extends State<_HomeCarousel> with SingleTickerProviderStateMixin {
   late final List<MBHomeCarouselItem> _sourceItems = widget.items;
 
   late final int _loopLength = _sourceItems.length;
