@@ -27,30 +27,32 @@ class MBCheckoutItemTile extends StatelessWidget {
             padding: EdgeInsets.only(right: AppSizes.small, top: AppSizes.xs),
             child: Icon(icon, color: AppColors.primary, size: 16),
           ),
-        Column(
-          spacing: 4.0,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-                label,
-                style: AppTextStyles.bodyMedium.copyWith(
-                  fontWeight: FontWeight.w500,
-                  letterSpacing: -0.2,
-                  color: AppColors.neutral900
-                )
-            ),
-            Text(
-                description ?? '',
-                maxLines: lines,
-                style: AppTextStyles.description.copyWith(
-                  fontFamily: 'Lexend',
-                  fontWeight: FontWeight.w300,
-                  letterSpacing: -0.2,
-                  height: 1.2,
-                  color: AppColors.grey600,
-                )
-            )
-          ],
+        Flexible(
+          child: Column(
+            spacing: 4.0,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                  label,
+                  style: AppTextStyles.bodyMedium.copyWith(
+                    fontWeight: FontWeight.w500,
+                    letterSpacing: -0.2,
+                    color: AppColors.neutral900
+                  )
+              ),
+              Text(
+                  description ?? '',
+                  maxLines: lines,
+                  style: AppTextStyles.description.copyWith(
+                    fontFamily: 'Lexend',
+                    fontWeight: FontWeight.w300,
+                    letterSpacing: -0.2,
+                    height: 1.2,
+                    color: AppColors.grey600,
+                  )
+              )
+            ],
+          ),
         )
       ],
     );
