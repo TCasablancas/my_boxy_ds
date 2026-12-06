@@ -8,7 +8,7 @@ class MBBottomMenuBar extends StatelessWidget {
     super.key,
     required this.leading,
     required this.trailing,
-    this.backgroundColor = AppColors.lightBackground,
+    this.backgroundColor = AppColors.grey300,
   });
 
   final List<Widget> leading;
