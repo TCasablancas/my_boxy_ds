@@ -14,13 +14,18 @@ class MBSimpleLocationContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       spacing: 2.0,
+      mainAxisSize: MainAxisSize.min,
       children: [
         Icon(LucideIcons.map_pin, size: 10, color: Colors.grey[500]),
-        Text(
-          location, 
-          style: AppTypography.captionFn(
-            Colors.grey[500], 'Lexend'
-          ).copyWith(letterSpacing: -0.2)
+        Flexible(
+          child: Text(
+            location,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTypography.captionFn(
+              Colors.grey[500], 'Lexend'
+            ).copyWith(letterSpacing: -0.2)
+          ),
         ),
       ]
     );

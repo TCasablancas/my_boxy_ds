@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:my_boxy_ds/ui/design_tokens/design_tokens.dart';
-import 'package:my_boxy_ds/ui/mb_typography.dart';
 
-/// Card grande em destaque: título + subtítulo + badge, com a imagem
-/// "sangrando" pra fora do card (Stack sem clip). Referência: hero card
-/// tipo "Shoes / 129 Products" de telas de coleção/loja.
+import '../containers/mb_box_rounded_container.dart';
+import '../labels/mb_title_subtitled_label.dart';
+
 class MBCategoryHeroCard extends StatelessWidget {
   final String title;
   final String subtitle;
@@ -26,83 +25,39 @@ class MBCategoryHeroCard extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       borderRadius: AppRadius.allXLarge,
-      child: Stack(
-        children: [
-          Container(
-            height: 180,
-            width: double.infinity,
-            decoration: BoxDecoration(
-              color: Colors.black,
-              borderRadius: AppRadius.allXLarge,
-              image: DecorationImage(
-                image: NetworkImage(imageUrl),
-                fit: BoxFit.cover,
-                opacity: 0.5
-              ),
-            ),
-            child: SizedBox()
-          ),
-          Positioned(
-            top: 16, left: 16, bottom: 16, right: 16,
-            child: SizedBox(
-              height: double.infinity,
-              width: double.infinity,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    spacing: 16.0,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Container(
-                        width: 52,
-                        height: 52,
-                        decoration: BoxDecoration(
-                          image: DecorationImage(
-                            image: NetworkImage('https://mir-s3-cdn-cf.behance.net/project_modules/max_632_webp/a952e564478599.5ad423b4b3883.jpg'),
+      child: MBBoxRoundedContainer(
+        padding: EdgeInsets.all(AppSizes.small),
+        child: Column(
+          spacing: AppSizes.small,
+          children: [
+            Row(
+              spacing: AppSizes.medium,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(AppRadius.lg),
+                  child: SizedBox(
+                    width: 46, height: 46,
+                    child: imageUrl.isEmpty
+                        ? const ColoredBox(color: AppColors.grey100)
+                        : Image.network(
+                            imageUrl,
                             fit: BoxFit.cover,
+                            errorBuilder: (_, _, _) => const ColoredBox(color: AppColors.grey100),
                           ),
-                          borderRadius: BorderRadius.circular(AppRadius.lg)
-                        ),
-                      ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(title, style: AppTypography.h2Fn(Colors.white).copyWith(
-                            fontFamily: 'Gloock',
-                            fontSize: 28,
-                            letterSpacing: 0.2
-                          )),
-                          SizedBox(
-                            width: 170,
-                            child: Text(subtitle, style: AppTypography.descriptionFn(AppColors.white)),
-                          ),
-                        ],
-                      )
-                    ],
                   ),
-                  const Spacer(),
-                  _badge(badgeText)
-                ],
-              )
+                ),
+                Expanded(
+                  child: MBTitleSubtitled(
+                    title: title,
+                    description: subtitle,
+                  )
+                )
+              ],
             ),
-          )
-        ],
-      ),
-    );
-  }
-
-  Widget _badge(String text) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-      decoration: BoxDecoration(
-        color: AppColors.lightBackground,
-        borderRadius: AppRadius.allFull,
-      ),
-      child: Text(
-        text,
-        style: AppTypography.captionFn(AppColors.textPrimary).copyWith(fontWeight: FontWeight.w500),
-      ),
+          ],
+        ),
+      )
     );
   }
 }
