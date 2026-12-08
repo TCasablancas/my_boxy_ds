@@ -15,3 +15,4 @@ export 'mb_category_hero_card.dart';
 export 'mb_category_tile_card.dart';
 export 'mb_category_image_card.dart';
 export 'mb_order_card.dart';
+export 'mb_balance_card.dart';
