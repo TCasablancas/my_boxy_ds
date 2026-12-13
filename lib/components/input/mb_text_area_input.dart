@@ -37,9 +37,7 @@ class MBTextAreaInput extends StatelessWidget {
         Container(
           constraints: BoxConstraints(minHeight: minHeight),
           padding: EdgeInsets.fromLTRB(
-            AppSizes.medium,
-            AppSizes.xs,
-            AppSizes.medium,
+            0.0, AppSizes.xs, 0.0,
             footerText == null ? AppSizes.small : _footerSpace,
           ),
           child: TextField(
@@ -87,8 +85,23 @@ class MBTextAreaInput extends StatelessWidget {
               textAlign: TextAlign.end,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppTextStyles.descriptionOf(isError ? AppColors.error : AppColors.grey500),
-            ),
+              style: AppTextStyles.descriptionOf(
+                isError ? AppColors.error : AppColors.grey500
+              ).copyWith(letterSpacing: -0.5),
+            )
+
+            // SizedBox(
+            //   height: 20,
+            //   width: 100,
+            //   child: Container(
+            //     // padding: AppSizes.xs,
+            //     decoration: BoxDecoration(
+            //       color: isError ? AppColors.error.withAlpha(40) : AppColors.grey200,
+            //       borderRadius: BorderRadius.circular(AppSizes.xs),
+            //     ),
+            //     child: ,
+            //   ),
+            // ),
           ),
       ],
     );
