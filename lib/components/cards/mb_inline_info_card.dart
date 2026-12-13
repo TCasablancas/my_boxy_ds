@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_lucide/flutter_lucide.dart';
+import 'package:my_boxy_ds/ui/design_tokens/design_tokens.dart';
+import '../labels/mb_title_subtitled_label.dart';
 
 class MBInlineInfoCard extends StatelessWidget {
   final String title;
   final String? description;
+  final IconData? icon;
   final String? actionLabel;
   final VoidCallback? onAction;
 
@@ -10,55 +14,45 @@ class MBInlineInfoCard extends StatelessWidget {
     super.key,
     required this.title,
     this.description,
+    this.icon,
     this.actionLabel,
     this.onAction,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF1F5FF),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: Color(0xFF1F2A44),
+    return GestureDetector(
+      onTap: onAction,
+      child: Container(
+        padding: EdgeInsets.symmetric(
+          horizontal: AppSizes.medium,
+          vertical: AppSizes.md
+        ),
+        decoration: BoxDecoration(
+          color: AppColors.primaryLight.withAlpha(80),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          spacing: AppSizes.medium,
+          children: [
+            Expanded(
+              child: MBTitleSubtitled(
+                title: title,
+                description: description ?? '',
+                descriptionColor: AppColors.grey500,
+                type: .small,
+              )
             ),
-          ),
-          if (description != null) ...[
-            const SizedBox(height: 6),
-            Text(
-              description!,
-              style: const TextStyle(
-                fontSize: 13,
-                height: 18 / 13,
-                color: Color(0xFF4B5875),
-              ),
-            ),
+            SizedBox(
+              width: AppSizes.medium,
+              child: Icon(
+                LucideIcons.chevron_right,
+                size: AppSizes.medium,
+                color: AppColors.primary
+              )
+            )
           ],
-          if (actionLabel != null && onAction != null) ...[
-            const SizedBox(height: 8),
-            InkWell(
-              onTap: onAction,
-              child: Text(
-                actionLabel!,
-                style: const TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFF3457D5),
-                ),
-              ),
-            ),
-          ],
-        ],
+        )
       ),
     );
   }

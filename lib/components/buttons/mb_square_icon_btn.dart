@@ -5,16 +5,13 @@ class MBSquareIconBtn extends StatefulWidget {
   final IconData icon;
   final String? title;
   final double? padding;
+  final EdgeInsets? margin;
   final double? iconSize;
   final BorderRadiusGeometry? radius;
   final bool? hasBackground;
   final Color? iconColor;
   final Color? backgroundColor;
-
-  /// Borda opcional (ex.: verde para item já no carrinho). Sem ela, nada muda.
   final Color? borderColor;
-
-  /// Anima a borda e ignora o toque enquanto carrega.
   final bool isLoading;
   final VoidCallback? onTap;
   final double? width;
@@ -25,6 +22,7 @@ class MBSquareIconBtn extends StatefulWidget {
     required this.icon,
     this.title,
     this.padding,
+    this.margin,
     this.iconSize,
     this.radius,
     this.hasBackground,
@@ -114,29 +112,33 @@ class _MBSquareIconBtnState extends State<MBSquareIconBtn>
       },
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
-        width: widget.width,
-        height: widget.height,
+        // width: widget.width,
+        // height: widget.height,
+        margin: widget.margin,
         padding: EdgeInsets.all(widget.padding ?? 0.0),
         decoration: widget.hasBackground == null || activeBorderColor != null
-            ? BoxDecoration(
-                color: widget.hasBackground == null
-                    ? widget.backgroundColor ?? AppColors.primaryLight
-                    : null,
-                borderRadius: borderRadius,
-                border: activeBorderColor == null || widget.isLoading
-                    ? null
-                    : Border.all(color: activeBorderColor, width: 1.5),
-                boxShadow: activeBorderColor == null
-                    ? null
-                    : [
-                        BoxShadow(
-                          color: activeBorderColor.withAlpha(70),
-                          blurRadius: 8,
-                          spreadRadius: 1,
-                        ),
-                      ],
-              )
-            : null,
+          ? BoxDecoration(
+            color: widget.hasBackground == null
+              ? widget.backgroundColor ?? AppColors.primaryLight
+              : null,
+            borderRadius: borderRadius,
+            border: activeBorderColor == null || widget.isLoading
+              ? null
+              : Border.all(color: activeBorderColor, width: 1.5),
+            boxShadow: activeBorderColor == null
+              ? null
+              : [
+                  BoxShadow(
+                    color: activeBorderColor.withAlpha(70),
+                    blurRadius: 8,
+                    spreadRadius: 1,
+                  ),
+                ],
+            )
+          : BoxDecoration(
+            color: widget.backgroundColor ?? AppColors.primaryLight,
+            borderRadius: borderRadius,
+          ),
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 220),
           switchInCurve: Curves.easeOut,
