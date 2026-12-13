@@ -8,6 +8,8 @@ class MBInlineInfoCard extends StatelessWidget {
   final String? description;
   final IconData? icon;
   final String? actionLabel;
+  final Color? backgroundColor;
+  final EdgeInsets? margin;
   final VoidCallback? onAction;
 
   const MBInlineInfoCard({
@@ -16,6 +18,8 @@ class MBInlineInfoCard extends StatelessWidget {
     this.description,
     this.icon,
     this.actionLabel,
+    this.backgroundColor,
+    this.margin,
     this.onAction,
   });
 
@@ -24,12 +28,13 @@ class MBInlineInfoCard extends StatelessWidget {
     return GestureDetector(
       onTap: onAction,
       child: Container(
+        margin: margin ?? EdgeInsets.all(0),
         padding: EdgeInsets.symmetric(
           horizontal: AppSizes.medium,
           vertical: AppSizes.md
         ),
         decoration: BoxDecoration(
-          color: AppColors.primaryLight.withAlpha(80),
+          color: backgroundColor?.withAlpha(40) ?? AppColors.primaryLight.withAlpha(80),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Row(
@@ -38,8 +43,9 @@ class MBInlineInfoCard extends StatelessWidget {
             Expanded(
               child: MBTitleSubtitled(
                 title: title,
+                color: backgroundColor ?? AppColors.grey700,
                 description: description ?? '',
-                descriptionColor: AppColors.grey500,
+                descriptionColor: backgroundColor ?? AppColors.grey400,
                 type: .small,
               )
             ),
@@ -48,7 +54,7 @@ class MBInlineInfoCard extends StatelessWidget {
               child: Icon(
                 LucideIcons.chevron_right,
                 size: AppSizes.medium,
-                color: AppColors.primary
+                color: backgroundColor ?? AppColors.primary
               )
             )
           ],

@@ -7,23 +7,25 @@ class MBAddressItemButton extends StatelessWidget {
   const MBAddressItemButton({
     super.key,
     required this.title,
-    required this.address,
+    this.address,
     required this.isSelected,
     this.iconName = 'house',
     this.icon,
     this.onTap,
     this.onTapEdit,
     this.onTapDelete,
+    this.backgroundColor,
   });
 
   final String title;
-  final String address;
+  final String? address;
   final bool isSelected;
   final String iconName;
   final IconData? icon;
   final VoidCallback? onTap;
   final VoidCallback? onTapEdit;
   final VoidCallback? onTapDelete;
+  final Color? backgroundColor;
 
   @override
   Widget build(BuildContext context) {
@@ -37,10 +39,14 @@ class MBAddressItemButton extends StatelessWidget {
           AppSizes.medium, AppSizes.md, AppSizes.md, AppSizes.md
         ),
         decoration: BoxDecoration(
-          color: AppColors.grey100,
+          color: isSelected
+            ? backgroundColor?.withAlpha(40) ?? AppColors.primaryLight.withAlpha(40)
+            : AppColors.white,
           borderRadius: BorderRadius.circular(AppSizes.medium),
           border: Border.all(
-            color: isSelected ? AppColors.primary : AppColors.grey200,
+            color: isSelected
+              ? backgroundColor?.withAlpha(40) ?? AppColors.primary.withAlpha(40)
+              : AppColors.white,
             width: 3,
           ),
         ),
@@ -57,47 +63,52 @@ class MBAddressItemButton extends StatelessWidget {
                     children: [
                       Icon(
                         icon ?? MBAddressLucideIcons.fromName(iconName),
-                        color: AppColors.primary,
+                        color: backgroundColor?.withAlpha(120) ?? AppColors.primary,
                         size: 16,
                       ),
                       Text(
                         title,
                         style: AppTextStyles.bodyLarge.copyWith(
                           letterSpacing: -0.5,
-                          color: AppColors.primaryDark,
+                          color: backgroundColor ?? AppColors.primaryDark,
                           fontWeight: FontWeight.w600,
                         ),
                       )
                     ],
                   ),
-                  Text(
-                    address,
-                    style: AppTextStyles.appBarTitle.copyWith(letterSpacing: -0.5),
-                  ),
+                  if (address != null)
+                    Text(
+                      address ?? '',
+                      style: AppTextStyles.appBarTitle.copyWith(letterSpacing: -0.5),
+                    ),
                 ],
               )
             ),
             Column(
               spacing: AppSizes.small,
               children: [
-                MBSquareIconBtn(
-                  icon: LucideIcons.pen_line,
-                  iconColor: AppColors.primary,
-                  iconSize: 12,
-                  padding: 12,
-                  radius: BorderRadius.circular(14.0),
-                  backgroundColor: AppColors.grey200,
-                  onTap: onTapEdit,
-                ),
-                MBSquareIconBtn(
-                  icon: LucideIcons.trash,
-                  iconColor: AppColors.error,
-                  iconSize: 12,
-                  padding: 12,
-                  radius: BorderRadius.circular(14.0),
-                  backgroundColor: AppColors.grey200,
-                  onTap: onTapDelete,
-                ),
+                if (onTapEdit != null)
+                  MBSquareIconBtn(
+                    icon: LucideIcons.pen_line,
+                    iconColor: backgroundColor ?? AppColors.primary,
+                    iconSize: 12,
+                    padding: 12,
+                    radius: BorderRadius.circular(14.0),
+                    backgroundColor: isSelected
+                      ? backgroundColor?.withAlpha(40) ?? AppColors.primaryLight.withAlpha(120)
+                      : AppColors.grey100,
+                    onTap: onTapEdit,
+                  ),
+                if (onTapDelete != null)
+                  MBSquareIconBtn(
+                    icon: LucideIcons.trash,
+                    iconColor: AppColors.error,
+                    iconSize: 12,
+                    padding: 12,
+                    radius: BorderRadius.circular(14.0),
+                    backgroundColor: AppColors.white,
+                    onTap: onTapDelete,
+                  ),
               ],
             )
           ],
