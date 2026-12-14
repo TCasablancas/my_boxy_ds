@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:my_boxy_ds/ui/design_tokens/design_tokens.dart';
+import 'package:my_boxy_ds/components/labels/mb_title_subtitled_label.dart';
 
 import 'mb_main_selector.dart';
 
@@ -7,6 +8,7 @@ class MBSquareCheckSelector extends StatelessWidget {
   const MBSquareCheckSelector({
     super.key,
     required this.label,
+    this.description,
     required this.isSelected,
     this.onTap,
     this.onSelectionChanged,
@@ -15,6 +17,7 @@ class MBSquareCheckSelector extends StatelessWidget {
   });
 
   final String label;
+  final String? description;
   final bool isSelected;
   final VoidCallback? onTap;
   final ValueChanged<bool>? onSelectionChanged;
@@ -45,15 +48,18 @@ class MBSquareCheckSelector extends StatelessWidget {
           child: Row(
             spacing: AppSizes.sm,
             children: [
-              MBMainSelector(
-                value: isSelected ? 'on' : 'off',
-              ),
-              Text(
-                label,
-                style: AppTextStyles.appBarTitle.copyWith(
-                  color: AppColors.grey900,
-                  letterSpacing: -0.5,
+              Padding(
+                padding: EdgeInsets.all(AppSizes.small),
+                child: MBMainSelector(
+                  value: isSelected ? 'on' : 'off',
                 ),
+              ),
+              Expanded(
+                child: MBTitleSubtitled(
+                  title: label,
+                  description: description ?? '',
+                  type: .small,
+                )
               ),
             ],
           ),
