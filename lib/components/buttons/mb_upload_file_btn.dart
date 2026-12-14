@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
+import 'package:my_boxy_ds/components/labels/mb_title_subtitled_label.dart';
 import 'package:my_boxy_ds/ui/design_tokens/design_tokens.dart';
 
 class MBUploadFileButton extends StatelessWidget {
@@ -9,6 +10,7 @@ class MBUploadFileButton extends StatelessWidget {
     super.key,
     this.icon,
     this.label,
+    this.description,
     this.onTap,
     this.height,
     this.width,
@@ -22,6 +24,7 @@ class MBUploadFileButton extends StatelessWidget {
 
   final IconData? icon;
   final String? label;
+  final String? description;
   final VoidCallback? onTap;
   final double? height;
   final double? width;
@@ -46,7 +49,7 @@ class MBUploadFileButton extends StatelessWidget {
           color: AppColors.primaryLight.withAlpha(40),
           borderRadius: BorderRadius.circular(AppSizes.small),
           border: Border.fromBorderSide(
-            AppBorders.sideOf(AppColors.primaryLight, width: 3),
+            AppBorders.sideOf(AppColors.primaryLight.withAlpha(120), width: 3),
           ),
         ),
         child: _hasImage
@@ -69,12 +72,10 @@ class MBUploadFileButton extends StatelessWidget {
                       icon ?? LucideIcons.image_plus,
                       color: AppColors.primary,
                     ),
-                    Text(
-                      label ?? '',
-                      style: AppTextStyles.bodyMedium.copyWith(
-                        color: AppColors.grey500,
-                        letterSpacing: -0.5,
-                      ),
+                    MBTitleSubtitled(
+                      title: label ?? '',
+                      description: description ?? '',
+                      textAlign: .center,
                     ),
                   ],
                 ),
