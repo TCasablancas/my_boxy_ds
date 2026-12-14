@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:my_boxy_ds/components/containers/mb_box_rounded_container.dart';
@@ -78,14 +79,14 @@ class MBProductPriceDetailContainer extends StatelessWidget {
           ),
           Row(
             children: [
-              Row(
-                children: [
-                  // Text('até ', style: textStyle),
-                  Text('${installments}x de ', style: textStyle),
-                  Text('R\$$installmentValue ', style: bodyMediumStyle),
-                  Text('no Cartão', style: textStyle),
-                ],
-              ),
+              if (installments != null && installmentValue != null)
+                Row(
+                  children: [
+                    Text('${installments}x de ', style: textStyle),
+                    Text('R\$ ${_brl(installmentValue!)} ', style: bodyMediumStyle),
+                    Text('no Cartão', style: textStyle),
+                  ],
+                ),
               Spacer(),
               _freteBtn()
             ],
@@ -94,6 +95,8 @@ class MBProductPriceDetailContainer extends StatelessWidget {
       ),
     );
   }
+
+  static String _brl(double value) => NumberFormat('#,##0.00', 'pt_BR').format(value);
 
   Widget _freteBtn() {
     return SizedBox(
