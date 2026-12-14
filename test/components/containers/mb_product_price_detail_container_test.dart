@@ -18,7 +18,7 @@ void main() {
       ),
     );
 
-    expect(find.text('1x de '), findsOneWidget);
+    expect(find.text('ou '), findsOneWidget);
     expect(find.text('R\$ 1.107,50 '), findsOneWidget);
     expect(find.text('12'), findsOneWidget);
   });

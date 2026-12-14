@@ -82,7 +82,6 @@ class MBProductPriceDetailContainer extends StatelessWidget {
               if (installments != null && installmentValue != null)
                 Row(
                   children: [
-                    // Text('${installments}x de ', style: textStyle),
                     Text('ou ', style: textStyle),
                     Text('R\$ ${_brl(installmentValue!)} ', style: bodyMediumStyle),
                     Text('no Cartão', style: textStyle),
