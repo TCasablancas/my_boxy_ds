@@ -113,7 +113,7 @@ class _MBSimpleInputViewState extends State<MBSimpleInput> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (widget.label != null) ...[
-          Text(widget.label!, style: AppTextStyles.labelSmall),
+          Text(widget.label!, style: AppTextStyles.labelSmall.copyWith(letterSpacing: -0.5)),
           const SizedBox(height: AppSizes.small),
         ],
         TextField(

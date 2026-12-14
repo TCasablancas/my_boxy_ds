@@ -7,6 +7,7 @@ class MBInlineInfoCard extends StatelessWidget {
   final String title;
   final String? description;
   final IconData? icon;
+  final IconData? actionIcon;
   final String? actionLabel;
   final Color? backgroundColor;
   final EdgeInsets? margin;
@@ -17,6 +18,7 @@ class MBInlineInfoCard extends StatelessWidget {
     required this.title,
     this.description,
     this.icon,
+    this.actionIcon,
     this.actionLabel,
     this.backgroundColor,
     this.margin,
@@ -38,8 +40,14 @@ class MBInlineInfoCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
         ),
         child: Row(
-          spacing: AppSizes.medium,
+          spacing: AppSizes.md,
           children: [
+            if (icon != null)
+              Icon(
+                icon,
+                size: AppSizes.medium,
+                color: backgroundColor ?? AppColors.grey400
+              ),
             Expanded(
               child: MBTitleSubtitled(
                 title: title,
@@ -49,14 +57,15 @@ class MBInlineInfoCard extends StatelessWidget {
                 type: .small,
               )
             ),
-            SizedBox(
-              width: AppSizes.medium,
-              child: Icon(
-                LucideIcons.chevron_right,
-                size: AppSizes.medium,
-                color: backgroundColor ?? AppColors.primary
+            if (actionIcon != null && onAction != null)
+              SizedBox(
+                width: AppSizes.medium,
+                child: Icon(
+                  actionIcon ?? LucideIcons.chevron_right,
+                  size: AppSizes.medium,
+                  color: backgroundColor ?? AppColors.primary
+                )
               )
-            )
           ],
         )
       ),
