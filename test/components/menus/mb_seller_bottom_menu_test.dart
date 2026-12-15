@@ -123,4 +123,33 @@ void main() {
     }
     expect(taps, ['orders', 'chat', 'store']);
   });
+
+  group('barra de navegação do sistema', () {
+    Future<double> gapBelowButtons(WidgetTester tester, double systemBar) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(400, 800);
+      tester.view.padding = FakeViewPadding(bottom: systemBar);
+      tester.view.viewPadding = FakeViewPadding(bottom: systemBar);
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(MaterialApp(
+        home: MBMainView(hasAppBar: false, child: const SizedBox.expand()),
+      ));
+      expect(tester.getRect(find.byType(MBBottomMenuBar)).bottom, 800);
+      return 800 - tester.getRect(find.byKey(const ValueKey('mb-bottom-menu-leading'))).bottom;
+    }
+
+    testWidgets('Android com botões fixos: menu sobe a altura da barra', (tester) async {
+      final base = await gapBelowButtons(tester, 0);
+      expect(base, greaterThanOrEqualTo(AppSizes.medium));
+      expect(await gapBelowButtons(tester, 48), base + 48);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
+    testWidgets('Android com gestos: menu não muda', (tester) async {
+      expect(await gapBelowButtons(tester, 24), await gapBelowButtons(tester, 0));
+    }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
+    testWidgets('iOS: menu não muda', (tester) async {
+      expect(await gapBelowButtons(tester, 48), await gapBelowButtons(tester, 0));
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+  });
 }
