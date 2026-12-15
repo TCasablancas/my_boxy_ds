@@ -14,6 +14,7 @@ enum MBInputFieldType {
   cpf,
   phone,
   cep,
+  code,
 }
 
 const _commonEmailDomains = [
@@ -199,6 +200,10 @@ List<TextInputFormatter> _inputFormattersFor(MBInputFieldType fieldType) {
     MBInputFieldType.cep => const [
       _BrazilianInputFormatter(maxLength: 8, format: _formatCep),
     ],
+    MBInputFieldType.code => [
+      FilteringTextInputFormatter.digitsOnly,
+      LengthLimitingTextInputFormatter(10),
+    ],
     _ => const [],
   };
 }
@@ -208,7 +213,8 @@ TextInputType _keyboardTypeFor(MBInputFieldType fieldType) {
     MBInputFieldType.birthdate ||
     MBInputFieldType.cpf ||
     MBInputFieldType.phone ||
-    MBInputFieldType.cep => TextInputType.number,
+    MBInputFieldType.cep ||
+    MBInputFieldType.code => TextInputType.number,
     _ => TextInputType.text,
   };
 }
@@ -441,6 +447,9 @@ class _MBMainInputState extends State<MBMainInput> {
                                   obscureText: _obscureText,
                                   enabled: !widget.readOnly,
                                   keyboardType: _keyboardTypeFor(widget.fieldType),
+                                  autofillHints: widget.fieldType == MBInputFieldType.code
+                                      ? const [AutofillHints.oneTimeCode]
+                                      : const [],
                                   inputFormatters: _inputFormattersFor(
                                     widget.fieldType,
                                   ),
