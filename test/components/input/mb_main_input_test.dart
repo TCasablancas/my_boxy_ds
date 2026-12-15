@@ -32,6 +32,20 @@ void main() {
     expect(controller.text, '01/01/1990');
   });
 
+  testWidgets('code keeps only digits, up to 10', (tester) async {
+    final controller = await pumpInput(tester, MBInputFieldType.code);
+
+    await tester.enterText(find.byType(TextField), '12a3 456');
+    expect(controller.text, '123456');
+
+    await tester.enterText(find.byType(TextField), '123456789012');
+    expect(controller.text, '1234567890');
+
+    final field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.keyboardType, TextInputType.number);
+    expect(field.autofillHints, [AutofillHints.oneTimeCode]);
+  });
+
   testWidgets('formats CPF input', (tester) async {
     final controller = await pumpInput(tester, MBInputFieldType.cpf);
 
