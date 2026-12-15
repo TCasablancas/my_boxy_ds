@@ -12,6 +12,7 @@ class MBMainLoadingView extends StatefulWidget {
     BuildContext context, {
     required Future<T> Function() request,
     required Widget Function(BuildContext context, T result) nextView,
+    bool Function(T result)? opensNextView,
   }) async {
     final navigator = Navigator.of(context);
     final controller = MBMainLoadingViewController();
@@ -27,9 +28,11 @@ class MBMainLoadingView extends StatefulWidget {
 
     final result = await request();
 
-    navigator.push(
-      MaterialPageRoute(builder: (context) => nextView(context, result)),
-    );
+    if (opensNextView?.call(result) ?? true) {
+      navigator.push(
+        MaterialPageRoute(builder: (context) => nextView(context, result)),
+      );
+    }
     await controller.dismiss();
     navigator.removeRoute(loadingRoute);
   }

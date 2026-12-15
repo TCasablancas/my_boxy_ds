@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:my_boxy_ds/my_boxy_ds.dart';
 
@@ -24,19 +25,30 @@ class MBBottomMenuBar extends StatelessWidget {
     (top: 0.45, sigma: 3.0),
   ];
 
+  static const double _minSystemButtonsHeight = 40;
+
+  static double systemButtonsInset(BuildContext context) {
+    if (defaultTargetPlatform != TargetPlatform.android) return 0;
+    final inset = MediaQuery.paddingOf(context).bottom;
+    return inset >= _minSystemButtonsHeight ? inset : 0;
+  }
+
   @override
   Widget build(BuildContext context) {
+    final systemInset = systemButtonsInset(context);
+    final barHeight = height + systemInset;
+
     return SizedBox(
-      height: height,
+      height: barHeight,
       child: BackdropGroup(
         child: Stack(
           children: [
             for (var i = 0; i < _blurSteps.length; i++)
               Positioned(
-                top: height * _blurSteps[i].top,
+                top: barHeight * _blurSteps[i].top,
                 left: 0,
                 right: 0,
-                bottom: i + 1 < _blurSteps.length ? height * (1 - _blurSteps[i + 1].top) : 0,
+                bottom: i + 1 < _blurSteps.length ? barHeight * (1 - _blurSteps[i + 1].top) : 0,
                 child: IgnorePointer(
                   child: ClipRect(
                     child: BackdropFilter.grouped(
@@ -68,7 +80,7 @@ class MBBottomMenuBar extends StatelessWidget {
             Positioned(
               left: 0,
               right: 0,
-              bottom: 0,
+              bottom: systemInset,
               height: buttonAreaHeight,
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(AppSizes.medium, 0, AppSizes.medium, AppSizes.medium),
