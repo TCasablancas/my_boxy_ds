@@ -179,6 +179,37 @@ void main() {
     expect(find.text('Error: Bad state: failed'), findsOneWidget);
   });
 
+  testWidgets('stays in place when dragged while the route blocks closing', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) => TextButton(
+            onPressed: () => MBMainBottomsheet.show<void>(
+              context,
+              title: 'Sheet',
+              child: const PopScope(canPop: false, child: SizedBox(height: 200)),
+            ),
+            child: const Text('Open'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+    final top = tester.getTopLeft(find.text('Sheet'));
+
+    final gesture = await tester.startGesture(top + const Offset(5, 5));
+    await gesture.moveBy(const Offset(0, 50));
+    await gesture.moveBy(const Offset(0, 200));
+    await tester.pump();
+    expect(tester.getTopLeft(find.text('Sheet')), top);
+    await gesture.up();
+    await tester.pumpAndSettle();
+
+    expect(find.byType(MBMainBottomsheet), findsOneWidget);
+    expect(tester.getTopLeft(find.text('Sheet')), top);
+  });
+
   testWidgets('rejects an entrypoint without its builder', (tester) async {
     await tester.pumpWidget(
       MaterialApp(

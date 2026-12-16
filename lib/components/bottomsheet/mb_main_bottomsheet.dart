@@ -116,6 +116,9 @@ class _MBMainBottomsheetState extends State<MBMainBottomsheet> {
   bool get _isExpandable =>
       widget.heightStyle == MBBottomsheetHeightStyle.expandable;
 
+  bool get _canClose =>
+      ModalRoute.of(context)?.popDisposition != RoutePopDisposition.doNotPop;
+
   void _close() => Navigator.of(context).maybePop();
 
   void _handleDragStart(DragStartDetails details) {
@@ -123,6 +126,7 @@ class _MBMainBottomsheetState extends State<MBMainBottomsheet> {
   }
 
   void _handleDragUpdate(DragUpdateDetails details) {
+    if (!_canClose) return;
     setState(() {
       _dragExtent = (_dragExtent + details.delta.dy).clamp(
         0.0,
@@ -134,8 +138,9 @@ class _MBMainBottomsheetState extends State<MBMainBottomsheet> {
   void _handleDragEnd(DragEndDetails details) {
     final velocity = details.primaryVelocity ?? 0;
     final shouldClose =
-        _dragExtent > _dismissDragThreshold ||
-        velocity > _dismissVelocityThreshold;
+        _canClose &&
+        (_dragExtent > _dismissDragThreshold ||
+            velocity > _dismissVelocityThreshold);
     setState(() {
       _dragging = false;
       if (!shouldClose) _dragExtent = 0;
