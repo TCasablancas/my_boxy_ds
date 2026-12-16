@@ -19,7 +19,8 @@ void main() {
     );
 
     expect(find.text('ou '), findsOneWidget);
-    expect(find.text('R\$ 1.107,50 '), findsOneWidget);
+    expect(find.text('R\$'), findsNWidgets(2));
+    expect(find.text('1.107,50 '), findsOneWidget);
     expect(find.text('12'), findsOneWidget);
   });
 
