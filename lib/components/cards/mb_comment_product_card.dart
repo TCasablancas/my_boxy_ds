@@ -16,6 +16,7 @@ class MBCommentProductCard extends StatelessWidget {
   final String userName;
   final String createdAt;
   final String imageUrl;
+  final String? commentTitle;
   final String commentText;
   final String? userAlias;
   final String? rating;
@@ -44,6 +45,7 @@ class MBCommentProductCard extends StatelessWidget {
     required this.userName,
     required this.createdAt,
     required this.imageUrl,
+    this.commentTitle,
     required this.commentText,
     this.onTap,
     this.userAlias,
@@ -64,6 +66,7 @@ class MBCommentProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final title = commentTitle?.trim() ?? '';
     final colorCount = (photosCount ?? 0) > 0 ? AppColors.grey900 : AppColors.grey400;
 
     return GestureDetector(
@@ -96,13 +99,27 @@ class MBCommentProductCard extends StatelessWidget {
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSizes.medium),
-              child: Text(
-                commentText,
-                maxLines: maxLines,
-                overflow: maxLines == null ? null : TextOverflow.ellipsis,
-                style: AppTextStyles.description.copyWith(
-                  letterSpacing: -0.5
-                )
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: AppSizes.xs,
+                children: [
+                  if (title.isNotEmpty)
+                    Text(
+                      title,
+                      maxLines: maxLines == null ? null : 1,
+                      overflow: maxLines == null ? null : TextOverflow.ellipsis,
+                      style: AppTextStyles.bodyMediumStrong,
+                    ),
+                  if (title.isEmpty || commentText.isNotEmpty)
+                    Text(
+                      commentText,
+                      maxLines: maxLines,
+                      overflow: maxLines == null ? null : TextOverflow.ellipsis,
+                      style: AppTextStyles.description.copyWith(
+                        letterSpacing: -0.5
+                      )
+                    ),
+                ],
               ),
             ),
             if (type == .review) _reviewActions(colorCount)
