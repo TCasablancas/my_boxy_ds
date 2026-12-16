@@ -6,7 +6,6 @@ import 'package:my_boxy_ds/ui/design_tokens/design_tokens.dart';
 import '../buttons/mb_icon_btn.dart';
 import '../input/mb_text_input.dart';
 import '../labels/mb_title_subtitled_label.dart';
-import 'mb_box_rounded_container.dart';
 
 class MBMessageTextInputContainer extends StatelessWidget {
 
@@ -55,37 +54,32 @@ class MBMessageTextInputContainer extends StatelessWidget {
               title: title ?? '', description: description ?? '',
             ),
           ),
-          MBBoxRoundedContainer(
-            background: AppColors.grey100,
-            padding: EdgeInsets.all(0),
-            margin: EdgeInsets.all(AppSizes.small),
-            child: Stack(
-              children: [
-                Padding(
-                  padding: EdgeInsets.only(right: 40),
-                  child: SingleChildScrollView(
-                    child: MBTextInput(
-                      controller: controller,
-                      hintText: hintText,
-                      enabled: enabled,
-                      height: minHeight ?? AppSizes.inputHeight,
-                      maxLength: maxLength,
-                      isError: isError ?? false,
-                      hasBackground: true,
-                    ),
+          Stack(
+            children: [
+              Padding(
+                padding: EdgeInsets.only(right: 40),
+                child: SingleChildScrollView(
+                  child: MBTextInput(
+                    controller: controller,
+                    hintText: hintText,
+                    enabled: enabled,
+                    height: minHeight ?? AppSizes.inputHeight,
+                    maxLength: maxLength,
+                    isError: isError ?? false,
+                    hasBackground: true,
                   ),
                 ),
-                Positioned(
-                  bottom: AppSizes.small,
-                  right: AppSizes.small,
-                  child: isSending ? _sendingIndicator() : MBIconBtn(
-                    icon: LucideIcons.send_horizontal,
-                    onTap: onSend,
-                  ),
-                )
-              ],
-            )
-          ),
+              ),
+              Positioned(
+                bottom: AppSizes.small,
+                right: AppSizes.small,
+                child: isSending ? _sendingIndicator() : MBIconBtn(
+                  icon: LucideIcons.send_horizontal,
+                  onTap: onSend,
+                ),
+              )
+            ],
+          )
         ],
       )
     );
