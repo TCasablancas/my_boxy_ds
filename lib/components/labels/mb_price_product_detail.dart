@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:my_boxy_ds/my_boxy_ds.dart';
 import 'package:my_boxy_ds/ui/design_tokens/design_tokens.dart';
 // import 'package:my_boxy_ds/ui/mb_typography.dart';
-// import 'package:intl/intl.dart';
 
 class MBPriceProductDetail extends StatelessWidget {
 
@@ -26,13 +26,8 @@ class MBPriceProductDetail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // var formatador = NumberFormat('#,##0.00', 'pt_BR');
-    // String precoFormatado = formatador.format(price);
-
-    int valMoeda = 1;
     List<String> partes = separarValorReal(price);
-    int precoFormatado = partes.length - valMoeda;
-    String parteInteira = partes[0].replaceRange(precoFormatado, precoFormatado, '.');
+    final parteInteira = NumberFormat('#,##0', 'pt_BR').format(int.parse(partes[0]));
 
     return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -52,10 +47,12 @@ class MBPriceProductDetail extends StatelessWidget {
                 ),
               ),
               Text(
-                partes[0].length > 3 ? parteInteira : partes[0],
+                parteInteira,
                 style: AppTextStyles.titleLarge.copyWith(
                   letterSpacing: -0.5,
-                  color: AppColors.primary
+                  height: 1.3,
+                  color: AppColors.primary,
+                  fontFamily: AppFonts.mono
                 )
               ),
               Padding(

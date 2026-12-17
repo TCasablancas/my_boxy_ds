@@ -36,7 +36,10 @@ class MBProductPriceDetailContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textStyle = AppTextStyles.labelSmall.copyWith(letterSpacing: -0.5);
-    final bodyMediumStyle = AppTextStyles.bodyMediumStrong.copyWith(letterSpacing: -0.5);
+    final bodyMediumStyle = AppTextStyles.bodyMediumStrong.copyWith(
+      letterSpacing: -0.5,
+      fontFamily: AppFonts.mono
+    );
 
     return MBBoxRoundedContainer(
       margin: margin,
@@ -81,9 +84,13 @@ class MBProductPriceDetailContainer extends StatelessWidget {
             children: [
               if (installments != null && installmentValue != null)
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text('ou ', style: textStyle),
-                    Text('R\$ ${_brl(installmentValue!)} ', style: bodyMediumStyle),
+                    Text('R\$', style: bodyMediumStyle.copyWith(
+                      fontSize: 11, height: 1.4
+                    )),
+                    Text('${_brl(installmentValue!)} ', style: bodyMediumStyle),
                     Text('no Cartão', style: textStyle),
                   ],
                 ),
