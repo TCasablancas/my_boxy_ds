@@ -15,6 +15,7 @@ class MBLightItemTile extends StatelessWidget {
     this.onActionTap,
     this.actionLabel,
     this.descriptionMaxLines,
+    this.trailing,
   });
 
   final String? label;
@@ -28,6 +29,7 @@ class MBLightItemTile extends StatelessWidget {
   final VoidCallback? onActionTap;
   final String? actionLabel;
   final int? descriptionMaxLines;
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -68,6 +70,7 @@ class MBLightItemTile extends StatelessWidget {
                   ],
                 ),
               ),
+              ?trailing,
               if (onActionTap == null)
                 Icon(actionIcon, size: 14, color: AppColors.grey600)
               else

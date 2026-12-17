@@ -67,4 +67,22 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(tester.getSize(find.byType(MBLightItemTile)).height, lessThan(full));
   });
+
+  testWidgets('trailing sits between the text and the action', (tester) async {
+    await pump(
+      tester,
+      MBLightItemTile(
+        label: 'Logo',
+        icon: Icons.image,
+        trailing: const SizedBox.square(key: ValueKey('thumb'), dimension: 40),
+        actionIcon: Icons.edit,
+        onActionTap: () {},
+      ),
+    );
+
+    final thumb = tester.getRect(find.byKey(const ValueKey('thumb')));
+    expect(thumb.left, greaterThan(tester.getRect(find.text('Logo')).left));
+    expect(thumb.right, lessThan(tester.getRect(find.byIcon(Icons.edit)).left));
+    expect(tester.takeException(), isNull);
+  });
 }
