@@ -12,6 +12,9 @@ class MBLightItemTile extends StatelessWidget {
     this.iconSize,
     this.padding,
     this.onTap,
+    this.onActionTap,
+    this.actionLabel,
+    this.descriptionMaxLines,
   });
 
   final String? label;
@@ -22,6 +25,9 @@ class MBLightItemTile extends StatelessWidget {
   final double? iconSize;
   final EdgeInsetsGeometry? padding;
   final VoidCallback? onTap;
+  final VoidCallback? onActionTap;
+  final String? actionLabel;
+  final int? descriptionMaxLines;
 
   @override
   Widget build(BuildContext context) {
@@ -42,22 +48,47 @@ class MBLightItemTile extends StatelessWidget {
                 size: iconSize ?? 24,
                 color: iconColor ?? AppColors.neutral900,
               ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (label != null)
-                    Text(
-                      label ?? '',
-                      style: AppTextStyles.snackbar(AppColors.grey400),
-                    ),
-                  if (description != null)
-                    Text(description ?? '', style: AppTextStyles.bodyLarge),
-                ],
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (label != null)
+                      Text(
+                        label ?? '',
+                        style: AppTextStyles.snackbar(AppColors.grey400),
+                      ),
+                    if (description != null)
+                      Text(
+                        description ?? '',
+                        style: AppTextStyles.bodyLarge,
+                        maxLines: descriptionMaxLines,
+                        overflow: descriptionMaxLines == null ? null : TextOverflow.ellipsis,
+                      ),
+                  ],
+                ),
               ),
-              Spacer(),
-              Icon(actionIcon, size: 14, color: AppColors.grey600),
+              if (onActionTap == null)
+                Icon(actionIcon, size: 14, color: AppColors.grey600)
+              else
+                _actionButton(),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _actionButton() {
+    return Semantics(
+      button: true,
+      label: actionLabel,
+      child: GestureDetector(
+        onTap: onActionTap,
+        behavior: HitTestBehavior.opaque,
+        child: SizedBox.square(
+          dimension: 44,
+          child: Icon(actionIcon, size: AppSizes.medium, color: AppColors.grey600),
         ),
       ),
     );
