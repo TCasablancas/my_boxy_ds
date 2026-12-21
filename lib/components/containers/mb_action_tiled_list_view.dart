@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:my_boxy_ds/ui/design_tokens/design_tokens.dart';
-import '../mb_separator.dart';
+
 import '../tiles/mb_light_item_tile.dart';
 
 class MBActionTiledListView extends StatelessWidget {
-
   const MBActionTiledListView({
     super.key,
     this.sectionTitle,
@@ -22,16 +20,6 @@ class MBActionTiledListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: items.map(
-        (item) => Column(
-          children: [
-            item,
-            if (item != items.last)
-              MBSeparator(color: AppColors.grey200,),
-          ],
-        )
-      ).toList()
-    );
+    return Column(children: items);
   }
 }

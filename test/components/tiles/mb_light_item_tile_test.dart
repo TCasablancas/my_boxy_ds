@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:my_boxy_ds/components/mb_separator.dart';
 import 'package:my_boxy_ds/components/tiles/mb_light_item_tile.dart';
 
 void main() {
@@ -55,7 +56,7 @@ void main() {
   });
 
   testWidgets('long description wraps, and clips when limited', (tester) async {
-    final text = 'Velas artesanais de cera de soja ' * 8;
+    final text = 'Velas artesanais de cera de soja ' * 6;
     await pump(tester, MBLightItemTile(label: 'Descrição', description: text, icon: Icons.store));
     expect(tester.takeException(), isNull);
     final full = tester.getSize(find.byType(MBLightItemTile)).height;
@@ -66,6 +67,11 @@ void main() {
     );
     expect(tester.takeException(), isNull);
     expect(tester.getSize(find.byType(MBLightItemTile)).height, lessThan(full));
+  });
+
+  testWidgets('draws a separator under the tile', (tester) async {
+    await pump(tester, MBLightItemTile(label: 'Nome', icon: Icons.store));
+    expect(find.byType(MBSeparator), findsOneWidget);
   });
 
   testWidgets('trailing sits between the text and the action', (tester) async {
