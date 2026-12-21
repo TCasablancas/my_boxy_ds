@@ -234,6 +234,7 @@ class MBMainInput extends StatefulWidget {
   final bool? isNumber;
   final Color? backgroundColor;
   final Border? border;
+  final bool multiline;
 
   const MBMainInput({
     super.key,
@@ -251,6 +252,7 @@ class MBMainInput extends StatefulWidget {
     this.isNumber,
     this.backgroundColor,
     this.border,
+    this.multiline = false,
   });
 
   @override
@@ -436,7 +438,7 @@ class _MBMainInputState extends State<MBMainInput> {
                       child: SizedBox(
                         height: widget.height ?? 26,
                         child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.end,
+                          crossAxisAlignment: widget.multiline ? CrossAxisAlignment.stretch : CrossAxisAlignment.end,
                           children: [
                             Expanded(
                               child: IgnorePointer(
@@ -446,7 +448,13 @@ class _MBMainInputState extends State<MBMainInput> {
                                   controller: widget.controller,
                                   obscureText: _obscureText,
                                   enabled: !widget.readOnly,
-                                  keyboardType: _keyboardTypeFor(widget.fieldType),
+                                  keyboardType: widget.multiline
+                                      ? TextInputType.multiline
+                                      : _keyboardTypeFor(widget.fieldType),
+                                  textInputAction: widget.multiline ? TextInputAction.newline : null,
+                                  maxLines: widget.multiline ? null : 1,
+                                  expands: widget.multiline,
+                                  textAlignVertical: widget.multiline ? TextAlignVertical.top : null,
                                   autofillHints: widget.fieldType == MBInputFieldType.code
                                       ? const [AutofillHints.oneTimeCode]
                                       : const [],

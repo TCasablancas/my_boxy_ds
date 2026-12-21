@@ -112,8 +112,9 @@ class _MBSquareIconBtnState extends State<MBSquareIconBtn>
       },
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
-        // width: widget.width,
-        // height: widget.height,
+        width: widget.width,
+        height: widget.height,
+        alignment: widget.width != null || widget.height != null ? Alignment.center : null,
         margin: widget.margin,
         padding: EdgeInsets.all(widget.padding ?? 0.0),
         decoration: widget.hasBackground == null || activeBorderColor != null
