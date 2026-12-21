@@ -69,8 +69,11 @@ void main() {
     expect(tester.getSize(find.byType(MBLightItemTile)).height, lessThan(full));
   });
 
-  testWidgets('draws a separator under the tile', (tester) async {
+  testWidgets('draws a separator under the tile only when asked', (tester) async {
     await pump(tester, MBLightItemTile(label: 'Nome', icon: Icons.store));
+    expect(find.byType(MBSeparator), findsNothing);
+
+    await pump(tester, MBLightItemTile(label: 'Nome', icon: Icons.store, hasSeparator: true));
     expect(find.byType(MBSeparator), findsOneWidget);
   });
 

@@ -18,6 +18,7 @@ class MBLightItemTile extends StatelessWidget {
     this.actionLabel,
     this.descriptionMaxLines,
     this.trailing,
+    this.hasSeparator,
   });
 
   final String? label;
@@ -32,6 +33,7 @@ class MBLightItemTile extends StatelessWidget {
   final String? actionLabel;
   final int? descriptionMaxLines;
   final Widget? trailing;
+  final bool? hasSeparator;
 
   @override
   Widget build(BuildContext context) {
@@ -92,7 +94,8 @@ class MBLightItemTile extends StatelessWidget {
             ),
           ),
         ),
-        MBSeparator(),
+        if (hasSeparator == true)
+          MBSeparator(),
       ],
     );
   }
