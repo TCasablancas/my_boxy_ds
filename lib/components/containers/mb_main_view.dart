@@ -19,6 +19,7 @@ class MBMainView extends StatefulWidget {
   final bool? hasBottomMenu;
   final bool blurAppBarOnScroll;
   final bool extendBodyBehindTitleBar;
+  final ScrollNotificationPredicate scrollNotificationPredicate;
   final VoidCallback? onStoreTap;
   final VoidCallback? onOrdersTap;
   final VoidCallback? onChatTap;
@@ -50,6 +51,7 @@ class MBMainView extends StatefulWidget {
     this.hasBottomMenu,
     this.blurAppBarOnScroll = false,
     this.extendBodyBehindTitleBar = false,
+    this.scrollNotificationPredicate = defaultScrollNotificationPredicate,
     this.onStoreTap,
     this.onOrdersTap,
     this.onChatTap,
@@ -94,7 +96,9 @@ class _MBMainViewState extends State<MBMainView> {
   bool get _extendsBehindTitleBar => _blurOnScroll && widget.extendBodyBehindTitleBar && widget.header == null;
 
   bool _handleScrollNotification(ScrollNotification notification) {
-    if (!_blurOnScroll || notification.depth != 0 || notification.metrics.axis != Axis.vertical) {
+    if (!_blurOnScroll ||
+        !widget.scrollNotificationPredicate(notification) ||
+        notification.metrics.axis != Axis.vertical) {
       return false;
     }
 

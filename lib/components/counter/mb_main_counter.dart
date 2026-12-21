@@ -37,6 +37,12 @@ class _MBMainCounterState extends State<MBMainCounter> {
 
   @override
   Widget build(BuildContext context) {
+    final countStyle = AppTextStyles.priceInstallment.copyWith(
+      letterSpacing: -0.5,
+      fontWeight: FontWeight.bold,
+      fontSize: widget.counterSize ?? AppTextStyles.priceInstallment.fontSize,
+    );
+
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: AppSizes.md,
@@ -50,7 +56,7 @@ class _MBMainCounterState extends State<MBMainCounter> {
         spacing: AppSizes.medium,
         mainAxisAlignment: widget.alignment ?? MainAxisAlignment.center,
         children: [
-          (widget.count == 1)
+          (widget.count == 1 && widget.onRemove != null)
             ? MBIconBtn(
               icon: LucideIcons.trash,
               size: AppSizes.lg,
@@ -63,41 +69,43 @@ class _MBMainCounterState extends State<MBMainCounter> {
               color: AppColors.grey500,
               onTap: widget.count > 0 ? () => widget.onChanged(widget.count - 1) : null,
             ),
-          ClipRect(
-            child: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 280),
-              switchInCurve: Curves.easeOutCubic,
-              switchOutCurve: Curves.easeInCubic,
-              transitionBuilder: (child, animation) {
-                final isIncoming = child.key == ValueKey<int>(widget.count);
-                final beginOffset = isIncoming
-                    ? Offset(0, _travelDirection)
-                    : Offset(0, -_travelDirection);
+          Stack(
+            alignment: Alignment.center,
+            children: [
+              Opacity(opacity: 0, child: Text('00', style: countStyle)),
+              ClipRect(
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 280),
+                  switchInCurve: Curves.easeOutCubic,
+                  switchOutCurve: Curves.easeInCubic,
+                  transitionBuilder: (child, animation) {
+                    final isIncoming = child.key == ValueKey<int>(widget.count);
+                    final beginOffset = isIncoming
+                        ? Offset(0, _travelDirection)
+                        : Offset(0, -_travelDirection);
 
-                return FadeTransition(
-                  opacity: animation,
-                  child: SlideTransition(
-                    position: Tween<Offset>(
-                      begin: beginOffset,
-                      end: Offset.zero,
-                    ).animate(animation),
-                    child: child,
+                    return FadeTransition(
+                      opacity: animation,
+                      child: SlideTransition(
+                        position: Tween<Offset>(
+                          begin: beginOffset,
+                          end: Offset.zero,
+                        ).animate(animation),
+                        child: child,
+                      ),
+                    );
+                  },
+                  child: Text(
+                    widget.count.toString(),
+                    key: ValueKey<int>(widget.count),
+                    textAlign: TextAlign.center,
+                    style: countStyle.copyWith(
+                      color: widget.count > 0 ? AppColors.focus : AppColors.grey500,
+                    ),
                   ),
-                );
-              },
-              child: Text(
-                widget.count.toString(),
-                key: ValueKey<int>(widget.count),
-                style: AppTextStyles.priceInstallment.copyWith(
-                  color: widget.count > 0 ? AppColors.focus : AppColors.grey500,
-                  letterSpacing: -0.5,
-                  fontWeight: FontWeight.bold,
-                  fontSize:
-                      widget.counterSize ??
-                      AppTextStyles.priceInstallment.fontSize,
                 ),
               ),
-            ),
+            ],
           ),
           MBIconBtn(
             icon: LucideIcons.plus,

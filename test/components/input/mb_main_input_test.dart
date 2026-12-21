@@ -88,4 +88,43 @@ void main() {
 
     expect(controller.text, '01310-100');
   });
+
+  Future<void> pumpTextArea(WidgetTester tester, {required bool multiline}) {
+    return tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: MBMainInput(
+            label: 'Descrição',
+            controller: TextEditingController(),
+            height: 140,
+            multiline: multiline,
+          ),
+        ),
+      ),
+    );
+  }
+
+  testWidgets('multiline input fills the given height and accepts line breaks', (tester) async {
+    await pumpTextArea(tester, multiline: true);
+
+    final field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.keyboardType, TextInputType.multiline);
+    expect(field.textInputAction, TextInputAction.newline);
+    expect(field.maxLines, isNull);
+    expect(field.expands, isTrue);
+    expect(field.textAlignVertical, TextAlignVertical.top);
+    expect(tester.getSize(find.byType(TextField)).height, 140);
+
+    await tester.enterText(find.byType(TextField), 'linha 1\nlinha 2');
+    expect(find.text('linha 1\nlinha 2'), findsOneWidget);
+  });
+
+  testWidgets('input stays single line by default', (tester) async {
+    await pumpTextArea(tester, multiline: false);
+
+    final field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.maxLines, 1);
+    expect(field.expands, isFalse);
+    expect(field.keyboardType, isNot(TextInputType.multiline));
+  });
 }
