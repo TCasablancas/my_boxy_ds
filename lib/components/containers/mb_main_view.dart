@@ -1,4 +1,5 @@
 import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:my_boxy_ds/components/buttons/mb_header_action_btn.dart';
 import 'package:my_boxy_ds/components/menus/mb_flow_bottom_menu.dart';
@@ -17,6 +18,7 @@ class MBMainView extends StatefulWidget {
   final bool? hasAppBar;
   final bool? hasBottomMenu;
   final bool blurAppBarOnScroll;
+  final bool extendBodyBehindTitleBar;
   final VoidCallback? onStoreTap;
   final VoidCallback? onOrdersTap;
   final VoidCallback? onChatTap;
@@ -47,6 +49,7 @@ class MBMainView extends StatefulWidget {
     this.hasAppBar,
     this.hasBottomMenu,
     this.blurAppBarOnScroll = false,
+    this.extendBodyBehindTitleBar = false,
     this.onStoreTap,
     this.onOrdersTap,
     this.onChatTap,
@@ -63,6 +66,10 @@ class MBMainView extends StatefulWidget {
     this.footerContainerShadow,
   });
 
+  static const double titleBarFadeHeight = 24;
+
+  static double topInset(BuildContext context) => MediaQuery.viewPaddingOf(context).top + kToolbarHeight;
+
   @override
   State<MBMainView> createState() => _MBMainViewState();
 }
@@ -74,10 +81,20 @@ class _MBMainViewState extends State<MBMainView> {
   bool _isAppBarScrolled = false;
   bool _displayBottomDisclaimer = false;
 
+  static const List<({double bottom, double sigma})> _titleBarBlurSteps = [
+    (bottom: 0.85, sigma: 0.8),
+    (bottom: 0.7, sigma: 1.6),
+    (bottom: 0.55, sigma: 3.0),
+  ];
+
+  bool get _hasAppBar => widget.hasAppBar ?? true;
+
+  bool get _blurOnScroll => _hasAppBar && (widget.blurAppBarOnScroll || widget.viewTitle != null);
+
+  bool get _extendsBehindTitleBar => _blurOnScroll && widget.extendBodyBehindTitleBar && widget.header == null;
+
   bool _handleScrollNotification(ScrollNotification notification) {
-    if (!widget.blurAppBarOnScroll ||
-        notification.depth != 0 ||
-        notification.metrics.axis != Axis.vertical) {
+    if (!_blurOnScroll || notification.depth != 0 || notification.metrics.axis != Axis.vertical) {
       return false;
     }
 
@@ -97,26 +114,66 @@ class _MBMainViewState extends State<MBMainView> {
     return false;
   }
 
-  Widget _blurredAppBarBackground(Color backgroundColor) {
-    return TweenAnimationBuilder<double>(
-      duration: const Duration(milliseconds: 240),
-      curve: Curves.easeOut,
-      tween: Tween<double>(begin: 0, end: _isAppBarScrolled ? 1 : 0),
-      builder: (context, value, child) {
-        if (value == 0) return ColoredBox(color: backgroundColor);
-        return ClipRect(
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: value * 8, sigmaY: value * 8),
-            child: ColoredBox(
-              color: Color.lerp(
-                backgroundColor,
-                backgroundColor.withAlpha(179),
-                value,
-              )!,
+  Widget _titleBarBlur(Color backgroundColor) {
+    return Positioned(
+      top: 0,
+      left: 0,
+      right: 0,
+      child: Builder(builder: (context) => _titleBarBlurLayers(context, backgroundColor)),
+    );
+  }
+
+  Widget _titleBarBlurLayers(BuildContext context, Color backgroundColor) {
+    final height = MBMainView.topInset(context) + MBMainView.titleBarFadeHeight;
+    return SizedBox(
+      height: height,
+      child: IgnorePointer(
+        child: AnimatedOpacity(
+          key: const ValueKey('mb-title-bar-blur'),
+          duration: const Duration(milliseconds: 240),
+          curve: Curves.easeOut,
+          opacity: _isAppBarScrolled ? 1 : 0,
+          child: BackdropGroup(
+            child: Stack(
+              children: [
+                for (var i = 0; i < _titleBarBlurSteps.length; i++)
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: height * _titleBarBlurSteps[i].bottom,
+                    child: ClipRect(
+                      child: BackdropFilter.grouped(
+                        filter: ImageFilter.blur(
+                          sigmaX: _titleBarBlurSteps[i].sigma,
+                          sigmaY: _titleBarBlurSteps[i].sigma,
+                        ),
+                        child: const SizedBox.expand(),
+                      ),
+                    ),
+                  ),
+                Positioned.fill(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.bottomCenter,
+                        end: Alignment.topCenter,
+                        stops: const [0.0, 0.25, 0.55, 1.0],
+                        colors: [
+                          backgroundColor.withValues(alpha: 0.0),
+                          backgroundColor.withValues(alpha: 0.3),
+                          backgroundColor.withValues(alpha: 0.7),
+                          backgroundColor.withValues(alpha: 0.88),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 
@@ -136,34 +193,34 @@ class _MBMainViewState extends State<MBMainView> {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: widget.hasAppBar ?? true
-        ? AppBar(
-          title: widget.viewTitle != null
-            ? Text(widget.viewTitle!, style: AppTextStyles.appBarTitle)
-            : widget.headerWidget,
-          automaticallyImplyLeading: false,
-          leading: widget.backButton != false && widget.hasAppBar != false
-            ? Container(
-                margin: const EdgeInsets.only(left: 16.0),
-                alignment: Alignment.centerLeft,
-                child: MBHeaderActionBtn(
-                  icon: widget.backIcon ?? Icons.arrow_back,
-                  onTap: widget.onBackTap ?? () => Navigator.of(context).pop()
+          ? AppBar(
+              title: widget.viewTitle != null
+                  ? Text(widget.viewTitle!, style: AppTextStyles.appBarTitle)
+                  : widget.headerWidget,
+              automaticallyImplyLeading: false,
+              leading: widget.backButton != false && widget.hasAppBar != false
+                  ? Container(
+                      margin: const EdgeInsets.only(left: 16.0),
+                      alignment: Alignment.centerLeft,
+                      child: MBHeaderActionBtn(
+                        icon: widget.backIcon ?? Icons.arrow_back,
+                        onTap: widget.onBackTap ?? () => Navigator.of(context).pop(),
+                      ),
+                    )
+                  : const SizedBox.shrink(),
+              actions: [
+                Padding(
+                  padding: const EdgeInsets.only(right: 16.0),
+                  child: Row(children: widget.rightActions ?? []),
                 ),
-              )
-            : const SizedBox.shrink(),
-          actions: [
-            Padding(
-              padding: const EdgeInsets.only(right: 16.0),
-              child: Row(children: widget.rightActions ?? []),
-            ),
-          ],
-          backgroundColor: widget.blurAppBarOnScroll ? Colors.transparent : backgroundColor,
-          elevation: widget.blurAppBarOnScroll ? 0 : null,
-          scrolledUnderElevation: widget.blurAppBarOnScroll ? 0 : null,
-          surfaceTintColor: widget.blurAppBarOnScroll ? Colors.transparent : null,
-          forceMaterialTransparency: widget.blurAppBarOnScroll,
-          flexibleSpace: widget.blurAppBarOnScroll ? _blurredAppBarBackground(backgroundColor) : null,
-        ) : null,
+              ],
+              backgroundColor: _blurOnScroll ? Colors.transparent : backgroundColor,
+              elevation: _blurOnScroll ? 0 : null,
+              scrolledUnderElevation: _blurOnScroll ? 0 : null,
+              surfaceTintColor: _blurOnScroll ? Colors.transparent : null,
+              forceMaterialTransparency: _blurOnScroll,
+            )
+          : null,
       resizeToAvoidBottomInset: true,
       backgroundColor: backgroundColor,
       body: NotificationListener<ScrollNotification>(
@@ -174,6 +231,7 @@ class _MBMainViewState extends State<MBMainView> {
           child: Stack(
             children: [
               SafeArea(
+                top: !_extendsBehindTitleBar,
                 child: Column(
                   children: [
                     widget.header ?? const SizedBox.shrink(),
@@ -181,6 +239,7 @@ class _MBMainViewState extends State<MBMainView> {
                   ],
                 ),
               ),
+              if (_blurOnScroll) _titleBarBlur(backgroundColor),
               if (widget.floatingBottomMenu != null)
                 Positioned.fill(
                   child: ValueListenableBuilder<bool>(
@@ -197,15 +256,19 @@ class _MBMainViewState extends State<MBMainView> {
                 ),
               if (widget.hasBottomMenu ?? true)
                 Positioned(
-                  bottom: 0, left: 0, right: 0,
-                  child: widget.bottomMenu ?? MBBottomFixedMenu(
-                    onStoreTap: widget.onStoreTap,
-                    onOrdersTap: widget.onOrdersTap,
-                    onChatTap: widget.onChatTap,
-                    onCartTap: widget.onCartTap,
-                    cartItemsCount: widget.cartItemsCount,
-                    onMenuTap: widget.onMenuTap ?? _floatingMenuController.toggle,
-                  ),
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  child:
+                      widget.bottomMenu ??
+                      MBBottomFixedMenu(
+                        onStoreTap: widget.onStoreTap,
+                        onOrdersTap: widget.onOrdersTap,
+                        onChatTap: widget.onChatTap,
+                        onCartTap: widget.onCartTap,
+                        cartItemsCount: widget.cartItemsCount,
+                        onMenuTap: widget.onMenuTap ?? _floatingMenuController.toggle,
+                      ),
                 ),
             ],
           ),
@@ -222,7 +285,7 @@ class _MBMainViewState extends State<MBMainView> {
             offset: const Offset(0, -2),
           ),
         ],
-        border: null
+        border: null,
       ),
     );
   }
@@ -230,11 +293,7 @@ class _MBMainViewState extends State<MBMainView> {
   Widget _buildFooterActions() {
     return Padding(
       padding: widget.footerPadding ?? EdgeInsets.all(0.0),
-      child: Column(
-        spacing: 16,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: widget.footerActions!
-      ),
+      child: Column(spacing: 16, crossAxisAlignment: CrossAxisAlignment.center, children: widget.footerActions!),
     );
   }
 }
