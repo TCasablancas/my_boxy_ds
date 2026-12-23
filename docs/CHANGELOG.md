@@ -26,6 +26,7 @@ Modelo:
 - `MBTextInput` (`input/mb_text_input.dart`): campo de texto de uma linha, com altura fixa e suporte a rodapé.
 
 ### Alterado
+- `MBCameraView`: só tira foto. O modo vídeo e o seletor FOTO/VÍDEO saíram, então a câmera não usa mais o microfone. A assinatura não muda e `onMediaCaptured` sempre recebe o caminho de uma imagem.
 - `MBSquareSelectionBtn`: textos longos (rótulo, nome, informação e descrição) cortam em uma linha com reticências em vez de estourar o layout; `onPressed` agora é chamado no toque; sem `descriptionIcon` não quebra mais.
 - `MBCartItemTile`: remoção via `LucideIcons.trash` agora anima deslocamento para a direita com `fade-out` antes de chamar `onRemove`.
 - `MBMainCounter`: alteração de quantidade agora usa transição suave de roleta, com deslocamento vertical e fade conforme direção.

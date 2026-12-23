@@ -228,7 +228,7 @@ Não há token dedicado de espaçamento: hoje `AppSizes` cumpre esse papel.
 
 | Arquivo | Classes públicas | No barrel | Teste |
 |---|---|---|---|
-| `views/mb_camera_view.dart` | MBCameraView | - | - |
+| `views/mb_camera_view.dart` | MBCameraView | - | sim |
 | `views/mb_main_loading_view.dart` | MBMainLoadingView, MBMainLoadingViewController | - | - |
 | `views/mb_uploaded_image_view.dart` | MBUploadedImageView | - | - |
 
