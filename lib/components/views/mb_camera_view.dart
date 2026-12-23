@@ -17,9 +17,7 @@ class MBCameraView extends StatelessWidget {
           sensor: Sensor.position(SensorPosition.back),
           aspectRatio: CameraAspectRatios.ratio_1_1,
         ),
-        saveConfig: SaveConfig.photoAndVideo(
-          initialCaptureMode: CaptureMode.photo,
-        ),
+        saveConfig: SaveConfig.photo(),
         previewFit: CameraPreviewFit.fitWidth,
         onMediaCaptureEvent: _handleMediaCapture,
         builder: (cameraState, preview) {
@@ -28,8 +26,6 @@ class MBCameraView extends StatelessWidget {
               child: CircularProgressIndicator(color: Colors.white),
             ),
             onPhotoMode: (state) => _CameraControls(state: state),
-            onVideoMode: (state) => _CameraControls(state: state),
-            onVideoRecordingMode: (state) => _CameraControls(state: state),
           );
         },
       ),
@@ -45,10 +41,9 @@ class MBCameraView extends StatelessWidget {
 }
 
 class _CameraControls extends StatelessWidget {
-  _CameraControls({required this.state});
+  const _CameraControls({required this.state});
 
-  final CameraState state;
-  late final bool isVideo = state.captureMode == CaptureMode.video;
+  final PhotoCameraState state;
 
   @override
   Widget build(BuildContext context) {
@@ -83,70 +78,20 @@ class _CameraControls extends StatelessWidget {
           bottom: MediaQuery.paddingOf(context).bottom + 24,
           left: 0,
           right: 0,
-          child: Column(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  TextButton(
-                    style: TextButton.styleFrom(
-                      backgroundColor: isVideo ? null : Colors.white
-                    ),
-                    onPressed: () => state.setState(CaptureMode.photo),
-                    child: Text(
-                      'FOTO',
-                      style: TextStyle(
-                        color: state.captureMode == CaptureMode.photo
-                            ? AppColors.primary : Colors.grey,
-                        fontFamily: AppFonts.mono,
-                        fontWeight: FontWeight.w700
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 24),
-                  TextButton(
-                    style: TextButton.styleFrom(
-                      backgroundColor: isVideo ? Colors.white : null
-                    ),
-                    onPressed: () => state.setState(CaptureMode.video),
-                    child: Text(
-                      'VÍDEO',
-                      style: TextStyle(
-                        color: state.captureMode == CaptureMode.video
-                            ? AppColors.primary : Colors.grey,
-                        fontFamily: AppFonts.mono,
-                        fontWeight: FontWeight.w700
-                      ),
-                    ),
-                  ),
-                ],
+              AwesomeCameraSwitchButton(state: state),
+              GestureDetector(
+                onTap: state.takePhoto,
+                child: const _ShutterButton(),
               ),
-              const SizedBox(height: 16),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  AwesomeCameraSwitchButton(state: state),
-                  GestureDetector(
-                    onTap: () => _capture(state),
-                    child: _ShutterButton(state: state),
-                  ),
-                  const SizedBox(width: 48),
-                ],
-              ),
+              const SizedBox(width: 48),
             ],
           ),
         ),
       ],
     );
-  }
-
-  Future<void> _capture(CameraState state) {
-    return state.when(
-      onPhotoMode: (photoState) => photoState.takePhoto(),
-      onVideoMode: (videoState) => videoState.startRecording(),
-      onVideoRecordingMode: (recordingState) =>
-          recordingState.stopRecording(),
-    ) ?? Future<void>.value();
   }
 }
 
@@ -188,17 +133,10 @@ class _CameraFrameMaskPainter extends CustomPainter {
 }
 
 class _ShutterButton extends StatelessWidget {
-  _ShutterButton({
-    required this.state
-  });
-
-  final CameraState state;
-  late final bool isVideo = state.captureMode == CaptureMode.video;
+  const _ShutterButton();
 
   @override
   Widget build(BuildContext context) {
-    final isRecording = state is VideoRecordingCameraState;
-
     return Container(
       width: 76,
       height: 76,
@@ -207,19 +145,14 @@ class _ShutterButton extends StatelessWidget {
         shape: BoxShape.circle,
       ),
       child: Center(
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          width: isRecording ? 30 : 60,
-          height: isRecording ? 30 : 60,
-          decoration: BoxDecoration(
-            color: state.captureMode == CaptureMode.video
-                ? Colors.red : AppColors.white,
-            borderRadius: BorderRadius.circular(isRecording ? 8 : 40),
+        child: Container(
+          width: 60,
+          height: 60,
+          decoration: const BoxDecoration(
+            color: AppColors.white,
+            shape: BoxShape.circle,
           ),
-          child: Icon(
-            isVideo ? LucideIcons.video : LucideIcons.camera,
-            color: isVideo ? AppColors.white : AppColors.primary,
-          ),
+          child: const Icon(LucideIcons.camera, color: AppColors.primary),
         ),
       ),
     );
