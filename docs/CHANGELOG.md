@@ -20,6 +20,7 @@ Modelo:
 ## Não lançado
 
 ### Adicionado
+- `MBCheckoutProductTile`: parâmetro opcional `isLast` tira a linha divisória do último item da lista.
 - `MBHomeProductCard` (`cards/mb_home_product_card.dart`): card de produto da home com título e loja no topo e foto de 180 px na largura toda; a parte de baixo da foto tem desfoque e escurecimento com o preço em branco por cima, e o favorito no canto (`onTap` abre o produto).
 - `MBBoxRoundedContainer`: parâmetro opcional `hasShadow` (padrão `false`) aplica `AppShadows.card`.
 - `MBCartCard` (`cards/mb_cart_card.dart`): item do carrinho em card para grade de duas colunas — foto com selo (`badge`) e botão redondo de opções (`onTapOptions`), preço em pílula sobre a foto, título, subtítulo, descrição e `MBMainCounter` embaixo (lixeira em 1 via `onRemove`). Tocar alterna a seleção (`isSelected`, borda `AppColors.primaryLight`).

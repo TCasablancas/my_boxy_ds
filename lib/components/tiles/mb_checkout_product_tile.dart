@@ -18,6 +18,7 @@ class MBCheckoutProductTile extends StatelessWidget {
     this.imageUrl,
     this.originalPrice,
     this.quantity = 1,
+    this.isLast,
   });
 
   final String title;
@@ -26,6 +27,7 @@ class MBCheckoutProductTile extends StatelessWidget {
   final String? imageUrl;
   final double? originalPrice;
   final int quantity;
+  final bool? isLast;
 
   static const double _imageSize = 40;
 
@@ -76,7 +78,8 @@ class MBCheckoutProductTile extends StatelessWidget {
             ],
           ),
         ),
-        MBSeparator(),
+        if (isLast != true)
+          MBSeparator(),
       ],
     );
   }

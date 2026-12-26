@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:my_boxy_ds/components/labels/mb_checkout_tile_value.dart';
 import 'package:my_boxy_ds/components/labels/mb_cutted_price_label.dart';
+import 'package:my_boxy_ds/components/mb_separator.dart';
 import 'package:my_boxy_ds/components/tiles/mb_checkout_product_tile.dart';
 
 Widget _app(Widget child) => MaterialApp(home: Scaffold(body: child));
@@ -35,6 +36,15 @@ void main() {
     await tester.pumpWidget(_app(const MBCheckoutProductTile(title: 'A', price: 20, quantity: 3)));
 
     expect(find.text('x3'), findsOneWidget);
+  });
+
+  testWidgets('isLast tira a linha divisória', (tester) async {
+    await tester.pumpWidget(_app(const Column(children: [
+      MBCheckoutProductTile(title: 'A', price: 20),
+      MBCheckoutProductTile(title: 'B', price: 20, isLast: true),
+    ])));
+
+    expect(find.byType(MBSeparator), findsOneWidget);
   });
 
   testWidgets('valor do resumo usa vírgula e milhar', (tester) async {
