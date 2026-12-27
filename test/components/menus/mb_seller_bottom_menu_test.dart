@@ -39,6 +39,18 @@ void main() {
     expect(find.bySemanticsLabel('Novo produto'), findsOneWidget);
   });
 
+  testWidgets('vendedor sem carteira: o botão não aparece', (tester) async {
+    await tester.pumpWidget(_host(MBSellerBottomMenu(
+      onSalesTap: () {},
+      onAddProductTap: () {},
+      onMessagesTap: () {},
+      onMenuTap: () {},
+    )));
+
+    expect(_icons(tester, 'trailing'), [LucideIcons.plus]);
+    expect(find.bySemanticsLabel('Minha carteira'), findsNothing);
+  });
+
   testWidgets('usuário: compras, chats e menu à esquerda; loja e carrinho à direita', (tester) async {
     final taps = <String>[];
     await tester.pumpWidget(_host(MBBottomFixedMenu(

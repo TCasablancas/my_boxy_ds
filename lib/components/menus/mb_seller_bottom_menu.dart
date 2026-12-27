@@ -6,7 +6,7 @@ class MBSellerBottomMenu extends StatelessWidget {
   const MBSellerBottomMenu({
     super.key,
     required this.onSalesTap,
-    required this.onWalletTap,
+    this.onWalletTap,
     required this.onAddProductTap,
     required this.onMessagesTap,
     required this.onMenuTap,
@@ -18,7 +18,7 @@ class MBSellerBottomMenu extends StatelessWidget {
   });
 
   final VoidCallback onSalesTap;
-  final VoidCallback onWalletTap;
+  final VoidCallback? onWalletTap;
   final VoidCallback onAddProductTap;
   final VoidCallback onMessagesTap;
   final VoidCallback onMenuTap;
@@ -37,12 +37,13 @@ class MBSellerBottomMenu extends StatelessWidget {
         MBBottomMenuIconButton(icon: LucideIcons.text_align_justify, label: menuLabel, onTap: onMenuTap),
       ],
       trailing: [
-        MBBottomMenuIconButton(
-          icon: LucideIcons.wallet,
-          label: walletLabel,
-          onTap: onWalletTap,
-          backgroundColor: AppColors.primaryLight,
-        ),
+        if (onWalletTap != null)
+          MBBottomMenuIconButton(
+            icon: LucideIcons.wallet,
+            label: walletLabel,
+            onTap: onWalletTap,
+            backgroundColor: AppColors.primaryLight,
+          ),
         MBBottomMenuIconButton(
           icon: LucideIcons.plus,
           label: addProductLabel,
