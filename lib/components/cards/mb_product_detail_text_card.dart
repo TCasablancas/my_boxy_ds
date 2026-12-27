@@ -5,12 +5,14 @@ class MBProductDetailTextCard extends StatelessWidget {
   final String title;
   final String description;
   final bool? shadow;
+  final int maxLines;
 
   const MBProductDetailTextCard({
     super.key,
     required this.title,
     required this.description,
     this.shadow,
+    this.maxLines = 1,
   });
 
   @override
@@ -40,7 +42,7 @@ class MBProductDetailTextCard extends StatelessWidget {
             width: double.infinity,
             child: Text(
               description,
-              maxLines: 1,
+              maxLines: maxLines,
               overflow: TextOverflow.ellipsis,
               style: AppTextStyles.bodyMedium.copyWith(
                 letterSpacing: -0.5,
