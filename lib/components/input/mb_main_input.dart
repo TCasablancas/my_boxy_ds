@@ -235,6 +235,7 @@ class MBMainInput extends StatefulWidget {
   final Color? backgroundColor;
   final Border? border;
   final bool multiline;
+  final bool autoGrow;
 
   const MBMainInput({
     super.key,
@@ -253,7 +254,8 @@ class MBMainInput extends StatefulWidget {
     this.backgroundColor,
     this.border,
     this.multiline = false,
-  });
+    this.autoGrow = false,
+  }) : assert(!autoGrow || (!multiline && !obscureText && height == null));
 
   @override
   State<MBMainInput> createState() => _MBMainInputState();
@@ -263,6 +265,9 @@ class _MBMainInputState extends State<MBMainInput> {
   final FocusNode _focusNode = FocusNode();
   late bool _obscureText = widget.obscureText;
   final Duration _duration = Duration(milliseconds: 300);
+  static const double _fieldHeight = 26;
+  static const _contentPadding = EdgeInsets.fromLTRB(8, 0, 8, 12);
+  static const _autoGrowPadding = EdgeInsets.fromLTRB(8, 0, 8, 2);
 
   Timer? _debounce;
   String? _validationError;
@@ -435,8 +440,10 @@ class _MBMainInputState extends State<MBMainInput> {
                     ),
                     Padding(
                       padding: const EdgeInsets.only(bottom: 0),
-                      child: SizedBox(
-                        height: widget.height ?? 26,
+                      child: ConstrainedBox(
+                        constraints: widget.autoGrow
+                            ? const BoxConstraints(minHeight: _fieldHeight)
+                            : BoxConstraints.tightFor(height: widget.height ?? _fieldHeight),
                         child: Row(
                           crossAxisAlignment: widget.multiline ? CrossAxisAlignment.stretch : CrossAxisAlignment.end,
                           children: [
@@ -451,16 +458,19 @@ class _MBMainInputState extends State<MBMainInput> {
                                   keyboardType: widget.multiline
                                       ? TextInputType.multiline
                                       : _keyboardTypeFor(widget.fieldType),
-                                  textInputAction: widget.multiline ? TextInputAction.newline : null,
-                                  maxLines: widget.multiline ? null : 1,
+                                  textInputAction: widget.multiline
+                                      ? TextInputAction.newline
+                                      : widget.autoGrow ? TextInputAction.done : null,
+                                  maxLines: widget.multiline || widget.autoGrow ? null : 1,
                                   expands: widget.multiline,
                                   textAlignVertical: widget.multiline ? TextAlignVertical.top : null,
                                   autofillHints: widget.fieldType == MBInputFieldType.code
                                       ? const [AutofillHints.oneTimeCode]
                                       : const [],
-                                  inputFormatters: _inputFormattersFor(
-                                    widget.fieldType,
-                                  ),
+                                  inputFormatters: [
+                                    ..._inputFormattersFor(widget.fieldType),
+                                    if (widget.autoGrow) FilteringTextInputFormatter.singleLineFormatter,
+                                  ],
                                   style: AppTextStyles.bodyLarge.copyWith(
                                     letterSpacing: -0.5,
                                     fontWeight: FontWeight.w300,
@@ -474,7 +484,8 @@ class _MBMainInputState extends State<MBMainInput> {
                                     filled: widget.readOnly,
                                     fillColor: widget.readOnly ? state.background : AppColors.grey300,
                                     border: InputBorder.none,
-                                    contentPadding: const EdgeInsets.fromLTRB(8, 0, 8, 12)
+                                    isDense: widget.autoGrow,
+                                    contentPadding: widget.autoGrow ? _autoGrowPadding : _contentPadding,
                                   ),
                                   readOnly: widget.readOnly,
                                   onTapOutside: (event) {
