@@ -109,6 +109,7 @@ class MBBottomMenuIconButton extends StatelessWidget {
     this.iconColor = AppColors.primary,
     this.backgroundColor = AppColors.white,
     this.size = 44,
+    this.badgeCount = 0,
   });
 
   final IconData icon;
@@ -117,20 +118,55 @@ class MBBottomMenuIconButton extends StatelessWidget {
   final Color iconColor;
   final Color backgroundColor;
   final double size;
+  final int badgeCount;
+
+  static const double _badgeSize = 20;
+  static const double _badgeOffset = -4;
+
+  String get _badgeText => badgeCount > 99 ? '99+' : '$badgeCount';
 
   @override
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: label,
+      label: badgeCount > 0 ? '$label, $_badgeText' : label,
       excludeSemantics: true,
-      child: MBRoundedIconButton(
-        icon: icon,
-        iconColor: iconColor,
-        backgroundColor: backgroundColor,
-        width: size,
-        height: size,
-        onPressed: () => onTap?.call(),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          MBRoundedIconButton(
+            icon: icon,
+            iconColor: iconColor,
+            backgroundColor: backgroundColor,
+            width: size,
+            height: size,
+            onPressed: () => onTap?.call(),
+          ),
+          if (badgeCount > 0)
+            Positioned(
+              top: _badgeOffset,
+              right: _badgeOffset,
+              child: IgnorePointer(child: _badge()),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _badge() {
+    return Container(
+      constraints: const BoxConstraints(minWidth: _badgeSize),
+      height: _badgeSize,
+      padding: const EdgeInsets.symmetric(horizontal: AppSizes.xs),
+      alignment: Alignment.center,
+      decoration: const BoxDecoration(
+        color: AppColors.primary,
+        borderRadius: AppRadius.allFull,
+      ),
+      child: Text(
+        _badgeText,
+        textScaler: TextScaler.noScaling,
+        style: AppTextStyles.labelSmall.copyWith(color: AppColors.white, height: 1),
       ),
     );
   }
