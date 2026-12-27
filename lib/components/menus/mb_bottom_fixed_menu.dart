@@ -11,8 +11,9 @@ class MBBottomFixedMenu extends StatelessWidget {
     this.onStoreTap,
     this.onCartTap,
     this.cartItemsCount,
+    this.notificationsCount = 0,
     this.ordersLabel = 'Minhas compras',
-    this.chatLabel = 'Chats',
+    this.chatLabel = 'Notificações',
     this.menuLabel = 'Menu',
     this.storeLabel = 'Loja',
   });
@@ -23,6 +24,7 @@ class MBBottomFixedMenu extends StatelessWidget {
   final VoidCallback? onStoreTap;
   final VoidCallback? onCartTap;
   final int? cartItemsCount;
+  final int notificationsCount;
   final String ordersLabel;
   final String chatLabel;
   final String menuLabel;
@@ -33,7 +35,12 @@ class MBBottomFixedMenu extends StatelessWidget {
     return MBBottomMenuBar(
       leading: [
         MBBottomMenuIconButton(icon: LucideIcons.package_check, label: ordersLabel, onTap: onOrdersTap),
-        MBBottomMenuIconButton(icon: LucideIcons.message_square_dot, label: chatLabel, onTap: onChatTap),
+        MBBottomMenuIconButton(
+          icon: LucideIcons.message_square_dot,
+          label: chatLabel,
+          onTap: onChatTap,
+          badgeCount: notificationsCount,
+        ),
         MBBottomMenuIconButton(icon: LucideIcons.text_align_justify, label: menuLabel, onTap: onMenuTap),
       ],
       trailing: [

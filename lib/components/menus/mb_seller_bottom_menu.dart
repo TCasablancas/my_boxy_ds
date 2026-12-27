@@ -13,8 +13,9 @@ class MBSellerBottomMenu extends StatelessWidget {
     this.salesLabel = 'Minhas vendas',
     this.walletLabel = 'Minha carteira',
     this.addProductLabel = 'Novo produto',
-    this.messagesLabel = 'Chat',
+    this.messagesLabel = 'Notificações',
     this.menuLabel = 'Menu',
+    this.notificationsCount = 0,
   });
 
   final VoidCallback onSalesTap;
@@ -27,13 +28,19 @@ class MBSellerBottomMenu extends StatelessWidget {
   final String addProductLabel;
   final String messagesLabel;
   final String menuLabel;
+  final int notificationsCount;
 
   @override
   Widget build(BuildContext context) {
     return MBBottomMenuBar(
       leading: [
         MBBottomMenuIconButton(icon: LucideIcons.receipt_text, label: salesLabel, onTap: onSalesTap),
-        MBBottomMenuIconButton(icon: LucideIcons.message_square_dot, label: messagesLabel, onTap: onMessagesTap),
+        MBBottomMenuIconButton(
+          icon: LucideIcons.message_square_dot,
+          label: messagesLabel,
+          onTap: onMessagesTap,
+          badgeCount: notificationsCount,
+        ),
         MBBottomMenuIconButton(icon: LucideIcons.text_align_justify, label: menuLabel, onTap: onMenuTap),
       ],
       trailing: [

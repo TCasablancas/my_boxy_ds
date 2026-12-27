@@ -28,6 +28,7 @@ class MBMainView extends StatefulWidget {
   final Widget? bottomMenu;
 
   final int? cartItemsCount;
+  final int notificationsCount;
   final Widget? floatingBottomMenu;
   final MBFloatingMenuController? floatingMenuController;
   final List<Widget>? footerActions;
@@ -59,6 +60,7 @@ class MBMainView extends StatefulWidget {
     this.onMenuTap,
     this.bottomMenu,
     this.cartItemsCount,
+    this.notificationsCount = 0,
     this.floatingBottomMenu,
     this.floatingMenuController,
     this.footerActions,
@@ -271,6 +273,7 @@ class _MBMainViewState extends State<MBMainView> {
                         onChatTap: widget.onChatTap,
                         onCartTap: widget.onCartTap,
                         cartItemsCount: widget.cartItemsCount,
+                        notificationsCount: widget.notificationsCount,
                         onMenuTap: widget.onMenuTap ?? _floatingMenuController.toggle,
                       ),
                 ),

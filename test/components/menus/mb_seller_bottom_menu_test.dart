@@ -32,7 +32,7 @@ void main() {
     );
     expect(find.byType(MBFloatingCartButton), findsNothing);
 
-    for (final label in ['Minhas vendas', 'Chat', 'Menu', 'Minha carteira', 'Novo produto']) {
+    for (final label in ['Minhas vendas', 'Notificações', 'Menu', 'Minha carteira', 'Novo produto']) {
       await tester.tap(find.bySemanticsLabel(label));
     }
     expect(taps, ['sales', 'chat', 'menu', 'wallet', 'add']);
@@ -66,7 +66,7 @@ void main() {
     expect(_icons(tester, 'trailing').first, LucideIcons.store);
     expect(find.descendant(of: find.byKey(const ValueKey('mb-bottom-menu-trailing')), matching: find.byType(MBFloatingCartButton)), findsOneWidget);
 
-    for (final label in ['Minhas compras', 'Chats', 'Menu', 'Loja']) {
+    for (final label in ['Minhas compras', 'Notificações', 'Menu', 'Loja']) {
       await tester.tap(find.bySemanticsLabel(label));
     }
     await tester.tap(find.byType(MBFloatingCartButton));
@@ -130,7 +130,7 @@ void main() {
     ));
 
     expect(find.byType(MBSellerBottomMenu), findsNothing);
-    for (final label in ['Minhas compras', 'Chats', 'Loja']) {
+    for (final label in ['Minhas compras', 'Notificações', 'Loja']) {
       await tester.tap(find.bySemanticsLabel(label));
     }
     expect(taps, ['orders', 'chat', 'store']);
@@ -163,5 +163,28 @@ void main() {
     testWidgets('iOS: menu não muda', (tester) async {
       expect(await gapBelowButtons(tester, 48), await gapBelowButtons(tester, 0));
     }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+  });
+
+  testWidgets('número de notificações aparece nos dois menus, até 99+', (tester) async {
+    Widget seller(int count) => MBSellerBottomMenu(
+          onSalesTap: () {},
+          onAddProductTap: () {},
+          onMessagesTap: () {},
+          onMenuTap: () {},
+          notificationsCount: count,
+        );
+    await tester.pumpWidget(_host(seller(0)));
+    expect(find.bySemanticsLabel('Notificações'), findsOneWidget);
+    expect(find.text('0'), findsNothing);
+
+    await tester.pumpWidget(_host(seller(3)));
+    expect(find.text('3'), findsOneWidget);
+    expect(find.bySemanticsLabel('Notificações, 3'), findsOneWidget);
+
+    var taps = 0;
+    await tester.pumpWidget(_host(MBBottomFixedMenu(notificationsCount: 120, onChatTap: () => taps++)));
+    expect(find.text('99+'), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel('Notificações, 99+'));
+    expect(taps, 1);
   });
 }
